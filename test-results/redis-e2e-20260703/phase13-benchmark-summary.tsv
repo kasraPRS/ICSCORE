@@ -1,0 +1,15 @@
+mode	endpoint	rps	mean_ms	p95_ms	p99_ms	failed
+cache	admin_categories	16119.93	1.241	2	2	0
+cache	admin_lookups	15357.68	1.302	2	4	0
+cache	basket_detail	20211.82	0.990	1	4	0
+cache	basket_list	16734.16	1.195	2	3	0
+cache	categories	17697.86	1.130	2	2	0
+cache	product_detail	10117.67	1.977	3	4	0
+cache	product_list	7093.31	2.820	5	20	0
+nocache	admin_categories	9943.62	2.011	3	6	0
+nocache	admin_lookups	4452.38	4.492	6	7	0
+nocache	basket_detail	3678.46	5.437	8	11	0
+nocache	basket_list	4707.92	4.248	6	21	0
+nocache	categories	6525.63	3.065	4	22	0
+nocache	product_detail	3807.68	5.253	8	14	0
+nocache	product_list	4924.46	4.061	5	10	0

@@ -1,0 +1,35 @@
+
+[product]
+keys before update:
+rotinio:product:1
+rotinio:products:list:v15084a975edd49fa938008610ba6c5e8:all:1:2147483647:be5be69f55e91af2
+rotinio:products:list:version
+update HTTP 200
+keys after update:
+rotinio:baskets:list:version
+rotinio:home:summary:version
+rotinio:offers:active:version
+rotinio:products:list:v15084a975edd49fa938008610ba6c5e8:all:1:2147483647:be5be69f55e91af2
+rotinio:products:list:version
+GET after update HTTP 200
+old_name= Milk new_name= Milk Redis E2E changed= True
+
+[category]
+update HTTP 200
+version rotated=false
+GET after update HTTP 200
+old_name= Dairy new_name= Dairy Redis E2E changed= True
+
+[basket]
+keys before update:
+rotinio:basket:1
+rotinio:baskets:list:vee5be31060984f8c94515a63bc720d1f:all:all:1:2147483647:1867f76f89b18a0f
+rotinio:baskets:list:version
+update HTTP 200
+detail key exists after update=0
+version rotated=false
+GET after update HTTP 200
+old_active= True new_active= False changed= True
+
+[offers]
+NOT TESTABLE: no cached Offer endpoint or Offer mutation endpoint exists in the application.

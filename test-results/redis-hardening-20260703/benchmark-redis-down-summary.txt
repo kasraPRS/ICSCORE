@@ -1,0 +1,8 @@
+Complete requests:      200
+Failed requests:        0
+Requests per second:    365.60 [#/sec] (mean)
+Time per request:       54.705 [ms] (mean)
+Time per request:       2.735 [ms] (mean, across all concurrent requests)
+  95%      6
+  99%      8
+ 100%    523 (longest request)

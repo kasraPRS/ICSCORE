@@ -1,0 +1,77 @@
+services:
+  artifact-volume-init:
+    image: modules-userapi
+    user: "0:0"
+    entrypoint: ["sh", "-c"]
+    command: ["sh", "-c", "mkdir -p /var/lib/icscore/modules/artifacts && chown -R 1654:1654 /var/lib/icscore/modules/artifacts"]
+    volumes:
+      - module-artifacts:/var/lib/icscore/modules/artifacts
+
+  catalog-state-volume-init:
+    image: modules-userapi
+    user: "0:0"
+    entrypoint: ["sh", "-c", "mkdir -p /var/lib/icscore/module-state && chown -R 65532:65532 /var/lib/icscore/module-state"]
+    volumes:
+      - module-state-catalog:/var/lib/icscore/module-state
+
+  userapi:
+    build:
+      context: ../..
+      dockerfile: deploy/modules/Dockerfile.userapi
+    env_file: .env.local
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:5224
+      IcscoModules__RuntimeBrokerSocketPath: /run/icscore-module-broker/broker.sock
+      IcscoModules__ArtifactRoot: /var/lib/icscore/modules/artifacts
+    user: "1654:1654"
+    ports:
+      - "5224:5224"
+    depends_on:
+      artifact-volume-init:
+        condition: service_completed_successfully
+      catalog-state-volume-init:
+        condition: service_completed_successfully
+    volumes:
+      - broker-socket:/run/icscore-module-broker
+      - module-artifacts:/var/lib/icscore/modules/artifacts
+      - ./local-keys:/run/icscore-module-keys:ro
+    networks: [app, module-gateway]
+
+  module-runtime-broker:
+    build:
+      context: ../..
+      dockerfile: deploy/modules/Dockerfile.broker
+    env_file: .env.local
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ModuleRuntimeBroker__SocketPath: /run/icscore-module-broker/broker.sock
+      ModuleRuntimeBroker__ArtifactRoot: /var/lib/icscore/modules/artifacts
+      ModuleRuntimeBroker__ArtifactVolumeName: modules_module-artifacts
+      ModuleRuntimeBroker__ModuleStateVolumePrefix: modules_module-state-
+      ModuleRuntimeBroker__StatefulModuleIds__0: catalog
+      ModuleRuntimeBroker__ModuleGatewayEndpoint: http://userapi:5224
+    # Keep the broker privileged for Docker access, but create its UDS with the
+    # API service's dedicated group rather than making the socket world-writable.
+    user: "0:1654"
+    depends_on:
+      artifact-volume-init:
+        condition: service_completed_successfully
+      catalog-state-volume-init:
+        condition: service_completed_successfully
+    volumes:
+      - broker-socket:/run/icscore-module-broker
+      - module-artifacts:/var/lib/icscore/modules/artifacts:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [app, module-gateway]
+
+volumes:
+  broker-socket:
+  module-artifacts:
+  module-state-catalog:
+
+networks:
+  app:
+  module-gateway:
+    external: true
+    name: icscore-module-gateway

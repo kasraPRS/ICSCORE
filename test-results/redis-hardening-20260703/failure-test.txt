@@ -1,0 +1,9 @@
+Stopping `redis`... (might take a while)
+==> Successfully stopped `redis` (label: homebrew.mxcl.redis)
+categories HTTP=200 time=3.003367
+baskets HTTP=200 time=2.980613
+products HTTP=200 time=2.981609
+baskets/1 HTTP=200 time=1.514468
+products/1 HTTP=200 time=1.447996
+health HTTP=503 time=0.010300
+{"healthy":false,"redisReachable":false,"enabled":true,"cacheProvider":"Redis","environment":"Development","configuredTtlMinutes":10,"responseTimeMs":1.1854,"lastError":"RedisConnectionException"}api_alive=true

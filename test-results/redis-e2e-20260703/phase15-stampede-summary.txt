@@ -1,0 +1,8 @@
+cache_misses=2
+cache_sets=2
+category_db_queries=1
+Complete requests:      100
+Failed requests:        0
+Requests per second:    811.68 [#/sec] (mean)
+Time per request:       123.202 [ms] (mean)
+Time per request:       1.232 [ms] (mean, across all concurrent requests)

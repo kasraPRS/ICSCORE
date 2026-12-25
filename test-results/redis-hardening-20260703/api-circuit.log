@@ -1,0 +1,825 @@
+Using launch settings from UserApi/Properties/launchSettings.json...
+Fulfillment BaseUrl = 'http://localhost:5224'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__normalizedName_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+      FROM "AspNetRoles" AS a
+      WHERE a."NormalizedName" = @__normalizedName_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalizedName_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+      FROM "AspNetRoles" AS a
+      WHERE a."NormalizedName" = @__normalizedName_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+      FROM "AspNetUsers" AS a
+      WHERE a."NormalizedEmail" = @__normalizedEmail_0
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalizedRoleName_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+      FROM "AspNetRoles" AS a
+      WHERE a."NormalizedName" = @__normalizedRoleName_0
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?', @__p_1='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."UserId", a."RoleId"
+      FROM "AspNetUserRoles" AS a
+      WHERE a."UserId" = @__p_0 AND a."RoleId" = @__p_1
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+      FROM "AspNetUsers" AS a
+      WHERE a."NormalizedEmail" = @__normalizedEmail_0
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalizedRoleName_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+      FROM "AspNetRoles" AS a
+      WHERE a."NormalizedName" = @__normalizedRoleName_0
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__p_0='?', @__p_1='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."UserId", a."RoleId"
+      FROM "AspNetUserRoles" AS a
+      WHERE a."UserId" = @__p_0 AND a."RoleId" = @__p_1
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceListId", p."Currency", p."IsActive", p."Name"
+      FROM "PriceLists" AS p
+      WHERE p."Name" = 'Regular' AND p."IsActive"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceListId", p."Currency", p."IsActive", p."Name"
+      FROM "PriceLists" AS p
+      WHERE p."IsActive"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__priceList_PriceListId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT p."ProductId"
+      FROM "ProductPrices" AS p
+      WHERE p."PriceListId" = @__priceList_PriceListId_0 AND p."ValidTo" IS NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (17ms) [Parameters=[@__pricedProductIds_0='?' (DbType = Object)], CommandType='Text', CommandTimeout='30']
+      SELECT p."ProductId"
+      FROM "Products" AS p
+      WHERE p."IsActive" AND NOT (p."ProductId" = ANY (@__pricedProductIds_0) AND p."ProductId" = ANY (@__pricedProductIds_0) IS NOT NULL)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "DeliveryPlanningPolicies" AS d)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "DeliveryTimeWindows" AS d)
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://0.0.0.0:5224
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /Users/parsa/Workspace/Rotinio/rotinio-webserver/UserApi
+warn: UserApi.Services.Cache.RedisCacheService[0]
+      Cache read failed for category:tree:version; using the database
+      System.TimeoutException: The operation has timed out.
+         at UserApi.Services.Cache.RedisCacheService.GetAsync[T](String key, CancellationToken ct) in /Users/parsa/Workspace/Rotinio/rotinio-webserver/UserApi/Services/Cache/RedisCacheService.cs:line 42
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache circuit is open; bypassing set for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache circuit is open; bypassing read for category:tree:ve8520a558916456ea965a630b77f44e6
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT c."CategoryId", c."ParentCategoryId", c."Name", c."Name_fa", c."IconName", c."Description"
+      FROM "Categories" AS c
+      ORDER BY c."ParentCategoryId", c."Name"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache circuit is open; bypassing set for category:tree:ve8520a558916456ea965a630b77f44e6
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache circuit is open; bypassing read for baskets:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache circuit is open; bypassing set for baskets:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache circuit is open; bypassing read for baskets:list:v64e07f6d0a9c4a668705054be8d82f95:all:all:1:2147483647:1867f76f89b18a0f
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."ShoppingBasketId", s."Title", s."Description", s."BasketCategoryId", b."Name", s."Tier", s."MinPersons", s."MaxPersons", s."SuggestedPersons", s."IsDefault", s."IsQuickExpire", s."IsPublished", s."IsActive", s."MinTotalPriceIRR", s."MaxTotalPriceIRR", s."PublishFrom", s."PublishTo", s."CreatedAt", (
+          SELECT count(*)::int
+          FROM "shoppingBasketItems" AS s0
+          WHERE s."ShoppingBasketId" = s0."ShoppingBasketId"), b."BasketCategoryId", t."BrandId", t."BrandName", t."BrandNameFa"
+      FROM "ShoppingBaskets" AS s
+      INNER JOIN "BasketCategories" AS b ON s."BasketCategoryId" = b."BasketCategoryId"
+      LEFT JOIN LATERAL (
+          SELECT DISTINCT p."BrandId", b0."Name" AS "BrandName", b0."Name_fa" AS "BrandNameFa"
+          FROM "shoppingBasketItems" AS s1
+          INNER JOIN "Products" AS p ON s1."ProductId" = p."ProductId"
+          LEFT JOIN "Brands" AS b0 ON p."BrandId" = b0."BrandId"
+          WHERE s."ShoppingBasketId" = s1."ShoppingBasketId" AND b0."BrandId" IS NOT NULL
+      ) AS t ON TRUE
+      ORDER BY s."ShoppingBasketId" DESC, b."BasketCategoryId", t."BrandId", t."BrandName"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache circuit is open; bypassing set for baskets:list:v64e07f6d0a9c4a668705054be8d82f95:all:all:1:2147483647:1867f76f89b18a0f
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache circuit is open; bypassing read for products:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache circuit is open; bypassing set for products:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache circuit is open; bypassing read for products:list:v9ed883d9bf424ccc92afd37bd1f5716c:all:1:2147483647:be5be69f55e91af2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceListId"
+      FROM "PriceLists" AS p
+      WHERE p."IsActive"
+      ORDER BY p."Name" = 'Regular' DESC, p."PriceListId"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__plId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."ProductId", p."SKU", p."NameFa", p."NameEn", p."CategoryId", c."Name", p."BrandId" IS NOT NULL, p."BrandId", b."Name", p."UnitId", u."Name", u."Symbol", p."NetWeightValue", p."NetWeightUnit", p."IsPerishable", p."MinStockAlert", (
+          SELECT p0."PriceIRR"
+          FROM "ProductPrices" AS p0
+          WHERE p0."ProductId" = p."ProductId" AND p0."PriceListId" = @__plId_0 AND p0."ValidTo" IS NULL
+          ORDER BY p0."ValidFrom" DESC
+          LIMIT 1), COALESCE((
+          SELECT COALESCE(sum(i."QtyOnHand"), 0.0)
+          FROM "InventoryLots" AS i
+          WHERE i."ProductId" = p."ProductId"), 0.0)
+      FROM "Products" AS p
+      INNER JOIN "Categories" AS c ON p."CategoryId" = c."CategoryId"
+      LEFT JOIN "Brands" AS b ON p."BrandId" = b."BrandId"
+      INNER JOIN "Units" AS u ON p."UnitId" = u."UnitId"
+      WHERE p."IsActive"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache circuit is open; bypassing set for products:list:v9ed883d9bf424ccc92afd37bd1f5716c:all:1:2147483647:be5be69f55e91af2
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache circuit is open; bypassing read for basket:1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."ShoppingBasketId", t."BasketCategoryId", t."CreatAt", t."CreatedAt", t."Description", t."IsActive", t."IsDefault", t."IsPublished", t."IsQuickExpire", t."MaxPersons", t."MaxTotalPriceIRR", t."MinPersons", t."MinTotalPriceIRR", t."PublishFrom", t."PublishTo", t."SuggestedPersons", t."Tier", t."Title", t."UpdateAt", t."UpdatedAt", t."BasketCategoryId0", t."Description0", t."IsActive0", t."Name", t."SortOrder", t0."ShoppingBasketItemId", t0."AutoInclude", t0."IsRequired", t0."MaxAllowUnitPriceIRR", t0."MaxAllowedUnitPriceIRR", t0."MinAllowUnitPriceIRR", t0."MinAllowedUnitPriceIRR", t0."Note", t0."ProductId", t0."Quantity", t0."ShoppingBasketId", t0."SortOrder", t0."ProductId0", t0."BrandId", t0."CategoryId", t0."CreatedAt", t0."Description", t0."FulfillmentProductCode", t0."FulfillmentSyncedAt", t0."IsActive", t0."IsPerishable", t0."IsQuickExpire", t0."IsSyncedWithFulfillment", t0."MinStockAlert", t0."NameEn", t0."NameFa", t0."NetWeightUnit", t0."NetWeightValue", t0."SKU", t0."ShelfLifeDays", t0."UnitId", t0."BrandId0", t0."Country", t0."Description0", t0."IsPremium", t0."Name", t0."Name_fa"
+      FROM (
+          SELECT s."ShoppingBasketId", s."BasketCategoryId", s."CreatAt", s."CreatedAt", s."Description", s."IsActive", s."IsDefault", s."IsPublished", s."IsQuickExpire", s."MaxPersons", s."MaxTotalPriceIRR", s."MinPersons", s."MinTotalPriceIRR", s."PublishFrom", s."PublishTo", s."SuggestedPersons", s."Tier", s."Title", s."UpdateAt", s."UpdatedAt", b."BasketCategoryId" AS "BasketCategoryId0", b."Description" AS "Description0", b."IsActive" AS "IsActive0", b."Name", b."SortOrder"
+          FROM "ShoppingBaskets" AS s
+          INNER JOIN "BasketCategories" AS b ON s."BasketCategoryId" = b."BasketCategoryId"
+          WHERE s."ShoppingBasketId" = @__id_0
+          LIMIT 1
+      ) AS t
+      LEFT JOIN (
+          SELECT s0."ShoppingBasketItemId", s0."AutoInclude", s0."IsRequired", s0."MaxAllowUnitPriceIRR", s0."MaxAllowedUnitPriceIRR", s0."MinAllowUnitPriceIRR", s0."MinAllowedUnitPriceIRR", s0."Note", s0."ProductId", s0."Quantity", s0."ShoppingBasketId", s0."SortOrder", p."ProductId" AS "ProductId0", p."BrandId", p."CategoryId", p."CreatedAt", p."Description", p."FulfillmentProductCode", p."FulfillmentSyncedAt", p."IsActive", p."IsPerishable", p."IsQuickExpire", p."IsSyncedWithFulfillment", p."MinStockAlert", p."NameEn", p."NameFa", p."NetWeightUnit", p."NetWeightValue", p."SKU", p."ShelfLifeDays", p."UnitId", b0."BrandId" AS "BrandId0", b0."Country", b0."Description" AS "Description0", b0."IsPremium", b0."Name", b0."Name_fa"
+          FROM "shoppingBasketItems" AS s0
+          INNER JOIN "Products" AS p ON s0."ProductId" = p."ProductId"
+          LEFT JOIN "Brands" AS b0 ON p."BrandId" = b0."BrandId"
+      ) AS t0 ON t."ShoppingBasketId" = t0."ShoppingBasketId"
+      ORDER BY t."ShoppingBasketId", t."BasketCategoryId0", t0."ShoppingBasketItemId", t0."ProductId0"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceListId"
+      FROM "PriceLists" AS p
+      WHERE p."IsActive"
+      ORDER BY p."Name" = 'Regular' DESC, p."PriceListId"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__ids_0='?' (DbType = Object), @__priceListId_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."ProductId", (
+          SELECT p0."PriceIRR"
+          FROM "ProductPrices" AS p0
+          WHERE p0."ProductId" = ANY (@__ids_0) AND p0."ValidTo" IS NULL AND p0."PriceListId" = @__priceListId_1 AND p."ProductId" = p0."ProductId"
+          ORDER BY p0."ValidFrom" DESC
+          LIMIT 1) AS "PriceIRR"
+      FROM "ProductPrices" AS p
+      WHERE p."ProductId" = ANY (@__ids_0) AND p."ValidTo" IS NULL AND p."PriceListId" = @__priceListId_1
+      GROUP BY p."ProductId"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache circuit is open; bypassing set for basket:1
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache circuit is open; bypassing read for product:1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."ProductId", t."BrandId", t."CategoryId", t."CreatedAt", t."Description", t."FulfillmentProductCode", t."FulfillmentSyncedAt", t."IsActive", t."IsPerishable", t."IsQuickExpire", t."IsSyncedWithFulfillment", t."MinStockAlert", t."NameEn", t."NameFa", t."NetWeightUnit", t."NetWeightValue", t."SKU", t."ShelfLifeDays", t."UnitId", t."BrandId0", t."Country", t."Description0", t."IsPremium", t."Name", t."Name_fa", t."CategoryId0", t."Description1", t."IconName", t."Name0", t."Name_fa0", t."ParentCategoryId", t."UnitId0", t."Description2", t."Name1", t."Name_fa1", t."Symbol", p0."BarcodeId", p0."Barcode", p0."BarcodeType", p0."IsPrimary", p0."ProductId"
+      FROM (
+          SELECT p."ProductId", p."BrandId", p."CategoryId", p."CreatedAt", p."Description", p."FulfillmentProductCode", p."FulfillmentSyncedAt", p."IsActive", p."IsPerishable", p."IsQuickExpire", p."IsSyncedWithFulfillment", p."MinStockAlert", p."NameEn", p."NameFa", p."NetWeightUnit", p."NetWeightValue", p."SKU", p."ShelfLifeDays", p."UnitId", b."BrandId" AS "BrandId0", b."Country", b."Description" AS "Description0", b."IsPremium", b."Name", b."Name_fa", c."CategoryId" AS "CategoryId0", c."Description" AS "Description1", c."IconName", c."Name" AS "Name0", c."Name_fa" AS "Name_fa0", c."ParentCategoryId", u."UnitId" AS "UnitId0", u."Description" AS "Description2", u."Name" AS "Name1", u."Name_fa" AS "Name_fa1", u."Symbol"
+          FROM "Products" AS p
+          LEFT JOIN "Brands" AS b ON p."BrandId" = b."BrandId"
+          INNER JOIN "Categories" AS c ON p."CategoryId" = c."CategoryId"
+          INNER JOIN "Units" AS u ON p."UnitId" = u."UnitId"
+          WHERE p."IsActive" AND p."ProductId" = @__id_0
+          LIMIT 1
+      ) AS t
+      LEFT JOIN "ProductBarcodes" AS p0 ON t."ProductId" = p0."ProductId"
+      ORDER BY t."ProductId", t."BrandId0", t."CategoryId0", t."UnitId0"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceListId"
+      FROM "PriceLists" AS p
+      WHERE p."IsActive"
+      ORDER BY p."Name" = 'Regular' DESC, p."PriceListId"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32), @__plId_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceIRR"
+      FROM "ProductPrices" AS p
+      WHERE p."ProductId" = @__id_0 AND p."PriceListId" = @__plId_1 AND p."ValidTo" IS NULL
+      ORDER BY p."ValidFrom" DESC
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(i."QtyOnHand"), 0.0)
+      FROM "InventoryLots" AS i
+      WHERE i."ProductId" = @__id_0
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache circuit is open; bypassing set for product:1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__email_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+      FROM "AspNetUsers" AS a
+      WHERE a."Email" = @__email_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__userId_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a0."Name"
+      FROM "AspNetUserRoles" AS a
+      INNER JOIN "AspNetRoles" AS a0 ON a."RoleId" = a0."Id"
+      WHERE a."UserId" = @__userId_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__userId_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT w."Id", w."Balance", w."UserId"
+      FROM "Wallets" AS w
+      WHERE w."UserId" = @__userId_0
+      LIMIT 1
+warn: UserApi.Controllers.AdminCacheHealthController[0]
+      Redis-compatible cache health check failed
+      StackExchange.Redis.RedisConnectionException: It was not possible to connect to the redis server(s). Error connecting right now. To allow this multiplexer to continue retrying until it's able to connect, use abortConnect=false in your connection string or AbortOnConnectFail=false; in your code.
+         at StackExchange.Redis.ConnectionMultiplexer.ConnectImplAsync(ConfigurationOptions configuration, TextWriter writer, Nullable`1 serverType) in /_/src/StackExchange.Redis/ConnectionMultiplexer.cs:line 620
+         at UserApi.Controllers.AdminCacheHealthController.Health(CancellationToken ct) in /Users/parsa/Workspace/Rotinio/rotinio-webserver/UserApi/Controllers/AdminCacheHealthController.cs:line 47
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for category:tree:v0c9acd36764549b283cbadd20d88ad7e
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT c."CategoryId", c."ParentCategoryId", c."Name", c."Name_fa", c."IconName", c."Description"
+      FROM "Categories" AS c
+      ORDER BY c."ParentCategoryId", c."Name"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for category:tree:v0c9acd36764549b283cbadd20d88ad7e
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for baskets:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for baskets:list:v0fc75622bdf142958abb822ee6082091:all:all:1:2147483647:1867f76f89b18a0f
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."ShoppingBasketId", s."Title", s."Description", s."BasketCategoryId", b."Name", s."Tier", s."MinPersons", s."MaxPersons", s."SuggestedPersons", s."IsDefault", s."IsQuickExpire", s."IsPublished", s."IsActive", s."MinTotalPriceIRR", s."MaxTotalPriceIRR", s."PublishFrom", s."PublishTo", s."CreatedAt", (
+          SELECT count(*)::int
+          FROM "shoppingBasketItems" AS s0
+          WHERE s."ShoppingBasketId" = s0."ShoppingBasketId"), b."BasketCategoryId", t."BrandId", t."BrandName", t."BrandNameFa"
+      FROM "ShoppingBaskets" AS s
+      INNER JOIN "BasketCategories" AS b ON s."BasketCategoryId" = b."BasketCategoryId"
+      LEFT JOIN LATERAL (
+          SELECT DISTINCT p."BrandId", b0."Name" AS "BrandName", b0."Name_fa" AS "BrandNameFa"
+          FROM "shoppingBasketItems" AS s1
+          INNER JOIN "Products" AS p ON s1."ProductId" = p."ProductId"
+          LEFT JOIN "Brands" AS b0 ON p."BrandId" = b0."BrandId"
+          WHERE s."ShoppingBasketId" = s1."ShoppingBasketId" AND b0."BrandId" IS NOT NULL
+      ) AS t ON TRUE
+      ORDER BY s."ShoppingBasketId" DESC, b."BasketCategoryId", t."BrandId", t."BrandName"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for baskets:list:v0fc75622bdf142958abb822ee6082091:all:all:1:2147483647:1867f76f89b18a0f
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for products:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for products:list:v542ba560da2d4774a0eb8782a60dfcad:all:1:2147483647:be5be69f55e91af2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceListId"
+      FROM "PriceLists" AS p
+      WHERE p."IsActive"
+      ORDER BY p."Name" = 'Regular' DESC, p."PriceListId"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[@__plId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."ProductId", p."SKU", p."NameFa", p."NameEn", p."CategoryId", c."Name", p."BrandId" IS NOT NULL, p."BrandId", b."Name", p."UnitId", u."Name", u."Symbol", p."NetWeightValue", p."NetWeightUnit", p."IsPerishable", p."MinStockAlert", (
+          SELECT p0."PriceIRR"
+          FROM "ProductPrices" AS p0
+          WHERE p0."ProductId" = p."ProductId" AND p0."PriceListId" = @__plId_0 AND p0."ValidTo" IS NULL
+          ORDER BY p0."ValidFrom" DESC
+          LIMIT 1), COALESCE((
+          SELECT COALESCE(sum(i."QtyOnHand"), 0.0)
+          FROM "InventoryLots" AS i
+          WHERE i."ProductId" = p."ProductId"), 0.0)
+      FROM "Products" AS p
+      INNER JOIN "Categories" AS c ON p."CategoryId" = c."CategoryId"
+      LEFT JOIN "Brands" AS b ON p."BrandId" = b."BrandId"
+      INNER JOIN "Units" AS u ON p."UnitId" = u."UnitId"
+      WHERE p."IsActive"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for products:list:v542ba560da2d4774a0eb8782a60dfcad:all:1:2147483647:be5be69f55e91af2
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for basket:1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."ShoppingBasketId", t."BasketCategoryId", t."CreatAt", t."CreatedAt", t."Description", t."IsActive", t."IsDefault", t."IsPublished", t."IsQuickExpire", t."MaxPersons", t."MaxTotalPriceIRR", t."MinPersons", t."MinTotalPriceIRR", t."PublishFrom", t."PublishTo", t."SuggestedPersons", t."Tier", t."Title", t."UpdateAt", t."UpdatedAt", t."BasketCategoryId0", t."Description0", t."IsActive0", t."Name", t."SortOrder", t0."ShoppingBasketItemId", t0."AutoInclude", t0."IsRequired", t0."MaxAllowUnitPriceIRR", t0."MaxAllowedUnitPriceIRR", t0."MinAllowUnitPriceIRR", t0."MinAllowedUnitPriceIRR", t0."Note", t0."ProductId", t0."Quantity", t0."ShoppingBasketId", t0."SortOrder", t0."ProductId0", t0."BrandId", t0."CategoryId", t0."CreatedAt", t0."Description", t0."FulfillmentProductCode", t0."FulfillmentSyncedAt", t0."IsActive", t0."IsPerishable", t0."IsQuickExpire", t0."IsSyncedWithFulfillment", t0."MinStockAlert", t0."NameEn", t0."NameFa", t0."NetWeightUnit", t0."NetWeightValue", t0."SKU", t0."ShelfLifeDays", t0."UnitId", t0."BrandId0", t0."Country", t0."Description0", t0."IsPremium", t0."Name", t0."Name_fa"
+      FROM (
+          SELECT s."ShoppingBasketId", s."BasketCategoryId", s."CreatAt", s."CreatedAt", s."Description", s."IsActive", s."IsDefault", s."IsPublished", s."IsQuickExpire", s."MaxPersons", s."MaxTotalPriceIRR", s."MinPersons", s."MinTotalPriceIRR", s."PublishFrom", s."PublishTo", s."SuggestedPersons", s."Tier", s."Title", s."UpdateAt", s."UpdatedAt", b."BasketCategoryId" AS "BasketCategoryId0", b."Description" AS "Description0", b."IsActive" AS "IsActive0", b."Name", b."SortOrder"
+          FROM "ShoppingBaskets" AS s
+          INNER JOIN "BasketCategories" AS b ON s."BasketCategoryId" = b."BasketCategoryId"
+          WHERE s."ShoppingBasketId" = @__id_0
+          LIMIT 1
+      ) AS t
+      LEFT JOIN (
+          SELECT s0."ShoppingBasketItemId", s0."AutoInclude", s0."IsRequired", s0."MaxAllowUnitPriceIRR", s0."MaxAllowedUnitPriceIRR", s0."MinAllowUnitPriceIRR", s0."MinAllowedUnitPriceIRR", s0."Note", s0."ProductId", s0."Quantity", s0."ShoppingBasketId", s0."SortOrder", p."ProductId" AS "ProductId0", p."BrandId", p."CategoryId", p."CreatedAt", p."Description", p."FulfillmentProductCode", p."FulfillmentSyncedAt", p."IsActive", p."IsPerishable", p."IsQuickExpire", p."IsSyncedWithFulfillment", p."MinStockAlert", p."NameEn", p."NameFa", p."NetWeightUnit", p."NetWeightValue", p."SKU", p."ShelfLifeDays", p."UnitId", b0."BrandId" AS "BrandId0", b0."Country", b0."Description" AS "Description0", b0."IsPremium", b0."Name", b0."Name_fa"
+          FROM "shoppingBasketItems" AS s0
+          INNER JOIN "Products" AS p ON s0."ProductId" = p."ProductId"
+          LEFT JOIN "Brands" AS b0 ON p."BrandId" = b0."BrandId"
+      ) AS t0 ON t."ShoppingBasketId" = t0."ShoppingBasketId"
+      ORDER BY t."ShoppingBasketId", t."BasketCategoryId0", t0."ShoppingBasketItemId", t0."ProductId0"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceListId"
+      FROM "PriceLists" AS p
+      WHERE p."IsActive"
+      ORDER BY p."Name" = 'Regular' DESC, p."PriceListId"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__ids_0='?' (DbType = Object), @__priceListId_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."ProductId", (
+          SELECT p0."PriceIRR"
+          FROM "ProductPrices" AS p0
+          WHERE p0."ProductId" = ANY (@__ids_0) AND p0."ValidTo" IS NULL AND p0."PriceListId" = @__priceListId_1 AND p."ProductId" = p0."ProductId"
+          ORDER BY p0."ValidFrom" DESC
+          LIMIT 1) AS "PriceIRR"
+      FROM "ProductPrices" AS p
+      WHERE p."ProductId" = ANY (@__ids_0) AND p."ValidTo" IS NULL AND p."PriceListId" = @__priceListId_1
+      GROUP BY p."ProductId"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for basket:1
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for product:1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."ProductId", t."BrandId", t."CategoryId", t."CreatedAt", t."Description", t."FulfillmentProductCode", t."FulfillmentSyncedAt", t."IsActive", t."IsPerishable", t."IsQuickExpire", t."IsSyncedWithFulfillment", t."MinStockAlert", t."NameEn", t."NameFa", t."NetWeightUnit", t."NetWeightValue", t."SKU", t."ShelfLifeDays", t."UnitId", t."BrandId0", t."Country", t."Description0", t."IsPremium", t."Name", t."Name_fa", t."CategoryId0", t."Description1", t."IconName", t."Name0", t."Name_fa0", t."ParentCategoryId", t."UnitId0", t."Description2", t."Name1", t."Name_fa1", t."Symbol", p0."BarcodeId", p0."Barcode", p0."BarcodeType", p0."IsPrimary", p0."ProductId"
+      FROM (
+          SELECT p."ProductId", p."BrandId", p."CategoryId", p."CreatedAt", p."Description", p."FulfillmentProductCode", p."FulfillmentSyncedAt", p."IsActive", p."IsPerishable", p."IsQuickExpire", p."IsSyncedWithFulfillment", p."MinStockAlert", p."NameEn", p."NameFa", p."NetWeightUnit", p."NetWeightValue", p."SKU", p."ShelfLifeDays", p."UnitId", b."BrandId" AS "BrandId0", b."Country", b."Description" AS "Description0", b."IsPremium", b."Name", b."Name_fa", c."CategoryId" AS "CategoryId0", c."Description" AS "Description1", c."IconName", c."Name" AS "Name0", c."Name_fa" AS "Name_fa0", c."ParentCategoryId", u."UnitId" AS "UnitId0", u."Description" AS "Description2", u."Name" AS "Name1", u."Name_fa" AS "Name_fa1", u."Symbol"
+          FROM "Products" AS p
+          LEFT JOIN "Brands" AS b ON p."BrandId" = b."BrandId"
+          INNER JOIN "Categories" AS c ON p."CategoryId" = c."CategoryId"
+          INNER JOIN "Units" AS u ON p."UnitId" = u."UnitId"
+          WHERE p."IsActive" AND p."ProductId" = @__id_0
+          LIMIT 1
+      ) AS t
+      LEFT JOIN "ProductBarcodes" AS p0 ON t."ProductId" = p0."ProductId"
+      ORDER BY t."ProductId", t."BrandId0", t."CategoryId0", t."UnitId0"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceListId"
+      FROM "PriceLists" AS p
+      WHERE p."IsActive"
+      ORDER BY p."Name" = 'Regular' DESC, p."PriceListId"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32), @__plId_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceIRR"
+      FROM "ProductPrices" AS p
+      WHERE p."ProductId" = @__id_0 AND p."PriceListId" = @__plId_1 AND p."ValidTo" IS NULL
+      ORDER BY p."ValidFrom" DESC
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(i."QtyOnHand"), 0.0)
+      FROM "InventoryLots" AS i
+      WHERE i."ProductId" = @__id_0
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for product:1
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v0c9acd36764549b283cbadd20d88ad7e
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for baskets:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for baskets:list:v0fc75622bdf142958abb822ee6082091:all:all:1:2147483647:1867f76f89b18a0f
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for products:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for products:list:v542ba560da2d4774a0eb8782a60dfcad:all:1:2147483647:be5be69f55e91af2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__productIds_0='?' (DbType = Object)], CommandType='Text', CommandTimeout='30']
+      SELECT i."ProductId", COALESCE(sum(i."QtyOnHand"), 0.0) AS "Qty"
+      FROM "InventoryLots" AS i
+      WHERE i."ProductId" = ANY (@__productIds_0)
+      GROUP BY i."ProductId"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for basket:1
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for product:1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__productId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(i."QtyOnHand"), 0.0)
+      FROM "InventoryLots" AS i
+      WHERE i."ProductId" = @__productId_0
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for product:1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."ProductId", t."BrandId", t."CategoryId", t."CreatedAt", t."Description", t."FulfillmentProductCode", t."FulfillmentSyncedAt", t."IsActive", t."IsPerishable", t."IsQuickExpire", t."IsSyncedWithFulfillment", t."MinStockAlert", t."NameEn", t."NameFa", t."NetWeightUnit", t."NetWeightValue", t."SKU", t."ShelfLifeDays", t."UnitId", t."BrandId0", t."Country", t."Description0", t."IsPremium", t."Name", t."Name_fa", t."CategoryId0", t."Description1", t."IconName", t."Name0", t."Name_fa0", t."ParentCategoryId", t."UnitId0", t."Description2", t."Name1", t."Name_fa1", t."Symbol", p0."BarcodeId", p0."Barcode", p0."BarcodeType", p0."IsPrimary", p0."ProductId"
+      FROM (
+          SELECT p."ProductId", p."BrandId", p."CategoryId", p."CreatedAt", p."Description", p."FulfillmentProductCode", p."FulfillmentSyncedAt", p."IsActive", p."IsPerishable", p."IsQuickExpire", p."IsSyncedWithFulfillment", p."MinStockAlert", p."NameEn", p."NameFa", p."NetWeightUnit", p."NetWeightValue", p."SKU", p."ShelfLifeDays", p."UnitId", b."BrandId" AS "BrandId0", b."Country", b."Description" AS "Description0", b."IsPremium", b."Name", b."Name_fa", c."CategoryId" AS "CategoryId0", c."Description" AS "Description1", c."IconName", c."Name" AS "Name0", c."Name_fa" AS "Name_fa0", c."ParentCategoryId", u."UnitId" AS "UnitId0", u."Description" AS "Description2", u."Name" AS "Name1", u."Name_fa" AS "Name_fa1", u."Symbol"
+          FROM "Products" AS p
+          LEFT JOIN "Brands" AS b ON p."BrandId" = b."BrandId"
+          INNER JOIN "Categories" AS c ON p."CategoryId" = c."CategoryId"
+          INNER JOIN "Units" AS u ON p."UnitId" = u."UnitId"
+          WHERE p."IsActive" AND p."ProductId" = @__id_0
+          LIMIT 1
+      ) AS t
+      LEFT JOIN "ProductBarcodes" AS p0 ON t."ProductId" = p0."ProductId"
+      ORDER BY t."ProductId", t."BrandId0", t."CategoryId0", t."UnitId0"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceListId"
+      FROM "PriceLists" AS p
+      WHERE p."IsActive"
+      ORDER BY p."Name" = 'Regular' DESC, p."PriceListId"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32), @__plId_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceIRR"
+      FROM "ProductPrices" AS p
+      WHERE p."ProductId" = @__id_0 AND p."PriceListId" = @__plId_1 AND p."ValidTo" IS NULL
+      ORDER BY p."ValidFrom" DESC
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(i."QtyOnHand"), 0.0)
+      FROM "InventoryLots" AS i
+      WHERE i."ProductId" = @__id_0
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for product:1
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for products:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for products:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for products:list:v15084a975edd49fa938008610ba6c5e8:all:1:2147483647:be5be69f55e91af2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceListId"
+      FROM "PriceLists" AS p
+      WHERE p."IsActive"
+      ORDER BY p."Name" = 'Regular' DESC, p."PriceListId"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__plId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."ProductId", p."SKU", p."NameFa", p."NameEn", p."CategoryId", c."Name", p."BrandId" IS NOT NULL, p."BrandId", b."Name", p."UnitId", u."Name", u."Symbol", p."NetWeightValue", p."NetWeightUnit", p."IsPerishable", p."MinStockAlert", (
+          SELECT p0."PriceIRR"
+          FROM "ProductPrices" AS p0
+          WHERE p0."ProductId" = p."ProductId" AND p0."PriceListId" = @__plId_0 AND p0."ValidTo" IS NULL
+          ORDER BY p0."ValidFrom" DESC
+          LIMIT 1), COALESCE((
+          SELECT COALESCE(sum(i."QtyOnHand"), 0.0)
+          FROM "InventoryLots" AS i
+          WHERE i."ProductId" = p."ProductId"), 0.0)
+      FROM "Products" AS p
+      INNER JOIN "Categories" AS c ON p."CategoryId" = c."CategoryId"
+      LEFT JOIN "Brands" AS b ON p."BrandId" = b."BrandId"
+      INNER JOIN "Units" AS u ON p."UnitId" = u."UnitId"
+      WHERE p."IsActive"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for products:list:v15084a975edd49fa938008610ba6c5e8:all:1:2147483647:be5be69f55e91af2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."ProductId", p."BrandId", p."CategoryId", p."CreatedAt", p."Description", p."FulfillmentProductCode", p."FulfillmentSyncedAt", p."IsActive", p."IsPerishable", p."IsQuickExpire", p."IsSyncedWithFulfillment", p."MinStockAlert", p."NameEn", p."NameFa", p."NetWeightUnit", p."NetWeightValue", p."SKU", p."ShelfLifeDays", p."UnitId"
+      FROM "Products" AS p
+      WHERE p."ProductId" = @__id_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32), @__dto_SKU_1='?'], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Products" AS p
+          WHERE p."ProductId" <> @__id_0 AND p."SKU" = @__dto_SKU_1)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__dto_CategoryId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Categories" AS c
+          WHERE c."CategoryId" = @__dto_CategoryId_0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__dto_UnitId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Units" AS u
+          WHERE u."UnitId" = @__dto_UnitId_0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__dto_BrandId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Brands" AS b
+          WHERE b."BrandId" = @__dto_BrandId_0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?'], CommandType='Text', CommandTimeout='30']
+      UPDATE "Products" SET "NameEn" = @p0
+      WHERE "ProductId" = @p1;
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache removed for product:1
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for products:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for home:summary:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for offers:active:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for baskets:list:version
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__productId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT s."ShoppingBasketId"
+      FROM "shoppingBasketItems" AS s
+      WHERE s."ProductId" = @__productId_0
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache removed for basket:1
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache removed for basket:2
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for product:1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."ProductId", t."BrandId", t."CategoryId", t."CreatedAt", t."Description", t."FulfillmentProductCode", t."FulfillmentSyncedAt", t."IsActive", t."IsPerishable", t."IsQuickExpire", t."IsSyncedWithFulfillment", t."MinStockAlert", t."NameEn", t."NameFa", t."NetWeightUnit", t."NetWeightValue", t."SKU", t."ShelfLifeDays", t."UnitId", t."BrandId0", t."Country", t."Description0", t."IsPremium", t."Name", t."Name_fa", t."CategoryId0", t."Description1", t."IconName", t."Name0", t."Name_fa0", t."ParentCategoryId", t."UnitId0", t."Description2", t."Name1", t."Name_fa1", t."Symbol", p0."BarcodeId", p0."Barcode", p0."BarcodeType", p0."IsPrimary", p0."ProductId"
+      FROM (
+          SELECT p."ProductId", p."BrandId", p."CategoryId", p."CreatedAt", p."Description", p."FulfillmentProductCode", p."FulfillmentSyncedAt", p."IsActive", p."IsPerishable", p."IsQuickExpire", p."IsSyncedWithFulfillment", p."MinStockAlert", p."NameEn", p."NameFa", p."NetWeightUnit", p."NetWeightValue", p."SKU", p."ShelfLifeDays", p."UnitId", b."BrandId" AS "BrandId0", b."Country", b."Description" AS "Description0", b."IsPremium", b."Name", b."Name_fa", c."CategoryId" AS "CategoryId0", c."Description" AS "Description1", c."IconName", c."Name" AS "Name0", c."Name_fa" AS "Name_fa0", c."ParentCategoryId", u."UnitId" AS "UnitId0", u."Description" AS "Description2", u."Name" AS "Name1", u."Name_fa" AS "Name_fa1", u."Symbol"
+          FROM "Products" AS p
+          LEFT JOIN "Brands" AS b ON p."BrandId" = b."BrandId"
+          INNER JOIN "Categories" AS c ON p."CategoryId" = c."CategoryId"
+          INNER JOIN "Units" AS u ON p."UnitId" = u."UnitId"
+          WHERE p."IsActive" AND p."ProductId" = @__id_0
+          LIMIT 1
+      ) AS t
+      LEFT JOIN "ProductBarcodes" AS p0 ON t."ProductId" = p0."ProductId"
+      ORDER BY t."ProductId", t."BrandId0", t."CategoryId0", t."UnitId0"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceListId"
+      FROM "PriceLists" AS p
+      WHERE p."IsActive"
+      ORDER BY p."Name" = 'Regular' DESC, p."PriceListId"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32), @__plId_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceIRR"
+      FROM "ProductPrices" AS p
+      WHERE p."ProductId" = @__id_0 AND p."PriceListId" = @__plId_1 AND p."ValidTo" IS NULL
+      ORDER BY p."ValidFrom" DESC
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT COALESCE(sum(i."QtyOnHand"), 0.0)
+      FROM "InventoryLots" AS i
+      WHERE i."ProductId" = @__id_0
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for product:1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."ProductId", p."BrandId", p."CategoryId", p."CreatedAt", p."Description", p."FulfillmentProductCode", p."FulfillmentSyncedAt", p."IsActive", p."IsPerishable", p."IsQuickExpire", p."IsSyncedWithFulfillment", p."MinStockAlert", p."NameEn", p."NameFa", p."NetWeightUnit", p."NetWeightValue", p."SKU", p."ShelfLifeDays", p."UnitId"
+      FROM "Products" AS p
+      WHERE p."ProductId" = @__id_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32), @__dto_SKU_1='?'], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Products" AS p
+          WHERE p."ProductId" <> @__id_0 AND p."SKU" = @__dto_SKU_1)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__dto_CategoryId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Categories" AS c
+          WHERE c."CategoryId" = @__dto_CategoryId_0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__dto_UnitId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Units" AS u
+          WHERE u."UnitId" = @__dto_UnitId_0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__dto_BrandId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "Brands" AS b
+          WHERE b."BrandId" = @__dto_BrandId_0)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?'], CommandType='Text', CommandTimeout='30']
+      UPDATE "Products" SET "NameEn" = @p0
+      WHERE "ProductId" = @p1;
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache removed for product:1
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for products:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for home:summary:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for offers:active:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for baskets:list:version
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__productId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT s."ShoppingBasketId"
+      FROM "shoppingBasketItems" AS s
+      WHERE s."ProductId" = @__productId_0
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache removed for basket:1
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache removed for basket:2
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for category:tree:vd1ae26d0d82d45e0908bb1d5369eca47
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT c."CategoryId", c."ParentCategoryId", c."Name", c."Name_fa", c."IconName", c."Description"
+      FROM "Categories" AS c
+      ORDER BY c."ParentCategoryId", c."Name"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for category:tree:vd1ae26d0d82d45e0908bb1d5369eca47
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT c."CategoryId", c."Description", c."IconName", c."Name", c."Name_fa", c."ParentCategoryId"
+      FROM "Categories" AS c
+      WHERE c."CategoryId" = @__id_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?'], CommandType='Text', CommandTimeout='30']
+      UPDATE "Categories" SET "Name" = @p0
+      WHERE "CategoryId" = @p1;
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for products:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for admin:catalog:lookups:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for category:tree:v9249f50a36494b709f0d87335632b986
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT c."CategoryId", c."ParentCategoryId", c."Name", c."Name_fa", c."IconName", c."Description"
+      FROM "Categories" AS c
+      ORDER BY c."ParentCategoryId", c."Name"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for category:tree:v9249f50a36494b709f0d87335632b986
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT c."CategoryId", c."Description", c."IconName", c."Name", c."Name_fa", c."ParentCategoryId"
+      FROM "Categories" AS c
+      WHERE c."CategoryId" = @__id_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p1='?' (DbType = Int32), @p0='?'], CommandType='Text', CommandTimeout='30']
+      UPDATE "Categories" SET "Name" = @p0
+      WHERE "CategoryId" = @p1;
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for products:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for admin:catalog:lookups:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for basket:1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."ShoppingBasketId", t."BasketCategoryId", t."CreatAt", t."CreatedAt", t."Description", t."IsActive", t."IsDefault", t."IsPublished", t."IsQuickExpire", t."MaxPersons", t."MaxTotalPriceIRR", t."MinPersons", t."MinTotalPriceIRR", t."PublishFrom", t."PublishTo", t."SuggestedPersons", t."Tier", t."Title", t."UpdateAt", t."UpdatedAt", t."BasketCategoryId0", t."Description0", t."IsActive0", t."Name", t."SortOrder", t0."ShoppingBasketItemId", t0."AutoInclude", t0."IsRequired", t0."MaxAllowUnitPriceIRR", t0."MaxAllowedUnitPriceIRR", t0."MinAllowUnitPriceIRR", t0."MinAllowedUnitPriceIRR", t0."Note", t0."ProductId", t0."Quantity", t0."ShoppingBasketId", t0."SortOrder", t0."ProductId0", t0."BrandId", t0."CategoryId", t0."CreatedAt", t0."Description", t0."FulfillmentProductCode", t0."FulfillmentSyncedAt", t0."IsActive", t0."IsPerishable", t0."IsQuickExpire", t0."IsSyncedWithFulfillment", t0."MinStockAlert", t0."NameEn", t0."NameFa", t0."NetWeightUnit", t0."NetWeightValue", t0."SKU", t0."ShelfLifeDays", t0."UnitId", t0."BrandId0", t0."Country", t0."Description0", t0."IsPremium", t0."Name", t0."Name_fa"
+      FROM (
+          SELECT s."ShoppingBasketId", s."BasketCategoryId", s."CreatAt", s."CreatedAt", s."Description", s."IsActive", s."IsDefault", s."IsPublished", s."IsQuickExpire", s."MaxPersons", s."MaxTotalPriceIRR", s."MinPersons", s."MinTotalPriceIRR", s."PublishFrom", s."PublishTo", s."SuggestedPersons", s."Tier", s."Title", s."UpdateAt", s."UpdatedAt", b."BasketCategoryId" AS "BasketCategoryId0", b."Description" AS "Description0", b."IsActive" AS "IsActive0", b."Name", b."SortOrder"
+          FROM "ShoppingBaskets" AS s
+          INNER JOIN "BasketCategories" AS b ON s."BasketCategoryId" = b."BasketCategoryId"
+          WHERE s."ShoppingBasketId" = @__id_0
+          LIMIT 1
+      ) AS t
+      LEFT JOIN (
+          SELECT s0."ShoppingBasketItemId", s0."AutoInclude", s0."IsRequired", s0."MaxAllowUnitPriceIRR", s0."MaxAllowedUnitPriceIRR", s0."MinAllowUnitPriceIRR", s0."MinAllowedUnitPriceIRR", s0."Note", s0."ProductId", s0."Quantity", s0."ShoppingBasketId", s0."SortOrder", p."ProductId" AS "ProductId0", p."BrandId", p."CategoryId", p."CreatedAt", p."Description", p."FulfillmentProductCode", p."FulfillmentSyncedAt", p."IsActive", p."IsPerishable", p."IsQuickExpire", p."IsSyncedWithFulfillment", p."MinStockAlert", p."NameEn", p."NameFa", p."NetWeightUnit", p."NetWeightValue", p."SKU", p."ShelfLifeDays", p."UnitId", b0."BrandId" AS "BrandId0", b0."Country", b0."Description" AS "Description0", b0."IsPremium", b0."Name", b0."Name_fa"
+          FROM "shoppingBasketItems" AS s0
+          INNER JOIN "Products" AS p ON s0."ProductId" = p."ProductId"
+          LEFT JOIN "Brands" AS b0 ON p."BrandId" = b0."BrandId"
+      ) AS t0 ON t."ShoppingBasketId" = t0."ShoppingBasketId"
+      ORDER BY t."ShoppingBasketId", t."BasketCategoryId0", t0."ShoppingBasketItemId", t0."ProductId0"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceListId"
+      FROM "PriceLists" AS p
+      WHERE p."IsActive"
+      ORDER BY p."Name" = 'Regular' DESC, p."PriceListId"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__ids_0='?' (DbType = Object), @__priceListId_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."ProductId", (
+          SELECT p0."PriceIRR"
+          FROM "ProductPrices" AS p0
+          WHERE p0."ProductId" = ANY (@__ids_0) AND p0."ValidTo" IS NULL AND p0."PriceListId" = @__priceListId_1 AND p."ProductId" = p0."ProductId"
+          ORDER BY p0."ValidFrom" DESC
+          LIMIT 1) AS "PriceIRR"
+      FROM "ProductPrices" AS p
+      WHERE p."ProductId" = ANY (@__ids_0) AND p."ValidTo" IS NULL AND p."PriceListId" = @__priceListId_1
+      GROUP BY p."ProductId"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for basket:1
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for baskets:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for baskets:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for baskets:list:vee5be31060984f8c94515a63bc720d1f:all:all:1:2147483647:1867f76f89b18a0f
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT s."ShoppingBasketId", s."Title", s."Description", s."BasketCategoryId", b."Name", s."Tier", s."MinPersons", s."MaxPersons", s."SuggestedPersons", s."IsDefault", s."IsQuickExpire", s."IsPublished", s."IsActive", s."MinTotalPriceIRR", s."MaxTotalPriceIRR", s."PublishFrom", s."PublishTo", s."CreatedAt", (
+          SELECT count(*)::int
+          FROM "shoppingBasketItems" AS s0
+          WHERE s."ShoppingBasketId" = s0."ShoppingBasketId"), b."BasketCategoryId", t."BrandId", t."BrandName", t."BrandNameFa"
+      FROM "ShoppingBaskets" AS s
+      INNER JOIN "BasketCategories" AS b ON s."BasketCategoryId" = b."BasketCategoryId"
+      LEFT JOIN LATERAL (
+          SELECT DISTINCT p."BrandId", b0."Name" AS "BrandName", b0."Name_fa" AS "BrandNameFa"
+          FROM "shoppingBasketItems" AS s1
+          INNER JOIN "Products" AS p ON s1."ProductId" = p."ProductId"
+          LEFT JOIN "Brands" AS b0 ON p."BrandId" = b0."BrandId"
+          WHERE s."ShoppingBasketId" = s1."ShoppingBasketId" AND b0."BrandId" IS NOT NULL
+      ) AS t ON TRUE
+      ORDER BY s."ShoppingBasketId" DESC, b."BasketCategoryId", t."BrandId", t."BrandName"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for baskets:list:vee5be31060984f8c94515a63bc720d1f:all:all:1:2147483647:1867f76f89b18a0f
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT s."ShoppingBasketId", s."BasketCategoryId", s."CreatAt", s."CreatedAt", s."Description", s."IsActive", s."IsDefault", s."IsPublished", s."IsQuickExpire", s."MaxPersons", s."MaxTotalPriceIRR", s."MinPersons", s."MinTotalPriceIRR", s."PublishFrom", s."PublishTo", s."SuggestedPersons", s."Tier", s."Title", s."UpdateAt", s."UpdatedAt"
+      FROM "ShoppingBaskets" AS s
+      WHERE s."ShoppingBasketId" = @__id_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = Boolean), @p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "ShoppingBaskets" SET "IsActive" = @p0, "UpdatedAt" = @p1
+      WHERE "ShoppingBasketId" = @p2;
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache removed for basket:1
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for baskets:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for home:summary:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for basket:1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."ShoppingBasketId", t."BasketCategoryId", t."CreatAt", t."CreatedAt", t."Description", t."IsActive", t."IsDefault", t."IsPublished", t."IsQuickExpire", t."MaxPersons", t."MaxTotalPriceIRR", t."MinPersons", t."MinTotalPriceIRR", t."PublishFrom", t."PublishTo", t."SuggestedPersons", t."Tier", t."Title", t."UpdateAt", t."UpdatedAt", t."BasketCategoryId0", t."Description0", t."IsActive0", t."Name", t."SortOrder", t0."ShoppingBasketItemId", t0."AutoInclude", t0."IsRequired", t0."MaxAllowUnitPriceIRR", t0."MaxAllowedUnitPriceIRR", t0."MinAllowUnitPriceIRR", t0."MinAllowedUnitPriceIRR", t0."Note", t0."ProductId", t0."Quantity", t0."ShoppingBasketId", t0."SortOrder", t0."ProductId0", t0."BrandId", t0."CategoryId", t0."CreatedAt", t0."Description", t0."FulfillmentProductCode", t0."FulfillmentSyncedAt", t0."IsActive", t0."IsPerishable", t0."IsQuickExpire", t0."IsSyncedWithFulfillment", t0."MinStockAlert", t0."NameEn", t0."NameFa", t0."NetWeightUnit", t0."NetWeightValue", t0."SKU", t0."ShelfLifeDays", t0."UnitId", t0."BrandId0", t0."Country", t0."Description0", t0."IsPremium", t0."Name", t0."Name_fa"
+      FROM (
+          SELECT s."ShoppingBasketId", s."BasketCategoryId", s."CreatAt", s."CreatedAt", s."Description", s."IsActive", s."IsDefault", s."IsPublished", s."IsQuickExpire", s."MaxPersons", s."MaxTotalPriceIRR", s."MinPersons", s."MinTotalPriceIRR", s."PublishFrom", s."PublishTo", s."SuggestedPersons", s."Tier", s."Title", s."UpdateAt", s."UpdatedAt", b."BasketCategoryId" AS "BasketCategoryId0", b."Description" AS "Description0", b."IsActive" AS "IsActive0", b."Name", b."SortOrder"
+          FROM "ShoppingBaskets" AS s
+          INNER JOIN "BasketCategories" AS b ON s."BasketCategoryId" = b."BasketCategoryId"
+          WHERE s."ShoppingBasketId" = @__id_0
+          LIMIT 1
+      ) AS t
+      LEFT JOIN (
+          SELECT s0."ShoppingBasketItemId", s0."AutoInclude", s0."IsRequired", s0."MaxAllowUnitPriceIRR", s0."MaxAllowedUnitPriceIRR", s0."MinAllowUnitPriceIRR", s0."MinAllowedUnitPriceIRR", s0."Note", s0."ProductId", s0."Quantity", s0."ShoppingBasketId", s0."SortOrder", p."ProductId" AS "ProductId0", p."BrandId", p."CategoryId", p."CreatedAt", p."Description", p."FulfillmentProductCode", p."FulfillmentSyncedAt", p."IsActive", p."IsPerishable", p."IsQuickExpire", p."IsSyncedWithFulfillment", p."MinStockAlert", p."NameEn", p."NameFa", p."NetWeightUnit", p."NetWeightValue", p."SKU", p."ShelfLifeDays", p."UnitId", b0."BrandId" AS "BrandId0", b0."Country", b0."Description" AS "Description0", b0."IsPremium", b0."Name", b0."Name_fa"
+          FROM "shoppingBasketItems" AS s0
+          INNER JOIN "Products" AS p ON s0."ProductId" = p."ProductId"
+          LEFT JOIN "Brands" AS b0 ON p."BrandId" = b0."BrandId"
+      ) AS t0 ON t."ShoppingBasketId" = t0."ShoppingBasketId"
+      ORDER BY t."ShoppingBasketId", t."BasketCategoryId0", t0."ShoppingBasketItemId", t0."ProductId0"
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceListId"
+      FROM "PriceLists" AS p
+      WHERE p."IsActive"
+      ORDER BY p."Name" = 'Regular' DESC, p."PriceListId"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__ids_0='?' (DbType = Object), @__priceListId_1='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT p."ProductId", (
+          SELECT p0."PriceIRR"
+          FROM "ProductPrices" AS p0
+          WHERE p0."ProductId" = ANY (@__ids_0) AND p0."ValidTo" IS NULL AND p0."PriceListId" = @__priceListId_1 AND p."ProductId" = p0."ProductId"
+          ORDER BY p0."ValidFrom" DESC
+          LIMIT 1) AS "PriceIRR"
+      FROM "ProductPrices" AS p
+      WHERE p."ProductId" = ANY (@__ids_0) AND p."ValidTo" IS NULL AND p."PriceListId" = @__priceListId_1
+      GROUP BY p."ProductId"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for basket:1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__id_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT s."ShoppingBasketId", s."BasketCategoryId", s."CreatAt", s."CreatedAt", s."Description", s."IsActive", s."IsDefault", s."IsPublished", s."IsQuickExpire", s."MaxPersons", s."MaxTotalPriceIRR", s."MinPersons", s."MinTotalPriceIRR", s."PublishFrom", s."PublishTo", s."SuggestedPersons", s."Tier", s."Title", s."UpdateAt", s."UpdatedAt"
+      FROM "ShoppingBaskets" AS s
+      WHERE s."ShoppingBasketId" = @__id_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@p2='?' (DbType = Int32), @p0='?' (DbType = Boolean), @p1='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      UPDATE "ShoppingBaskets" SET "IsActive" = @p0, "UpdatedAt" = @p1
+      WHERE "ShoppingBasketId" = @p2;
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache removed for basket:1
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for baskets:list:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for home:summary:version

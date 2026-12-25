@@ -1,0 +1,733 @@
+UserApi/Controllers/BrandsController.cs-35-            if (await _db.Brands.AnyAsync(x => x.Name == name, ct)) return BadRequest("Brand name already exists");
+UserApi/Controllers/BrandsController.cs-36-            if (await _db.Brands.AnyAsync(x => x.Name_fa == name_fa, ct)) return BadRequest("Brand name already exists");
+UserApi/Controllers/BrandsController.cs-37-
+UserApi/Controllers/BrandsController.cs-38-            var entity = new Brand { Name = name,Name_fa = name_fa, Country = dto.Country?.Trim(), IsPremium = dto.IsPremium, Description = dto.Description };
+UserApi/Controllers/BrandsController.cs-39-            _db.Brands.Add(entity);
+UserApi/Controllers/BrandsController.cs-40-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/BrandsController.cs:41:            await _invalidation.InvalidateAdminCatalogAsync(ct);
+UserApi/Controllers/BrandsController.cs:42:            await _invalidation.InvalidateProductListsAsync(ct);
+UserApi/Controllers/BrandsController.cs-43-            return Ok(entity);
+UserApi/Controllers/BrandsController.cs-44-        }
+UserApi/Controllers/BrandsController.cs-45-
+UserApi/Controllers/BrandsController.cs-46-        [HttpPut("brands/{id:int}")]
+UserApi/Controllers/BrandsController.cs-47-        public async Task<IActionResult> UpdateBrand(int id, [FromBody] UpsertBrandDto dto, CancellationToken ct)
+UserApi/Controllers/BrandsController.cs-48-        {
+--
+UserApi/Controllers/BrandsController.cs-57-
+UserApi/Controllers/BrandsController.cs-58-            entity.Name = name;
+UserApi/Controllers/BrandsController.cs-59-            entity.Name_fa = name_fa;
+UserApi/Controllers/BrandsController.cs-60-            entity.Country = dto.Country?.Trim();
+UserApi/Controllers/BrandsController.cs-61-            entity.IsPremium = dto.IsPremium;
+UserApi/Controllers/BrandsController.cs-62-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/BrandsController.cs:63:            await _invalidation.InvalidateAdminCatalogAsync(ct);
+UserApi/Controllers/BrandsController.cs:64:            await _invalidation.InvalidateProductListsAsync(ct);
+UserApi/Controllers/BrandsController.cs-65-            return Ok(entity);
+UserApi/Controllers/BrandsController.cs-66-        }
+UserApi/Controllers/BrandsController.cs-67-
+UserApi/Controllers/BrandsController.cs-68-        [HttpDelete("brands/{id:int}")]
+UserApi/Controllers/BrandsController.cs-69-        public async Task<IActionResult> DeleteBrand(int id, CancellationToken ct)
+UserApi/Controllers/BrandsController.cs-70-        {
+--
+UserApi/Controllers/BrandsController.cs-73-
+UserApi/Controllers/BrandsController.cs-74-            var entity = await _db.Brands.FirstOrDefaultAsync(x => x.BrandId == id, ct);
+UserApi/Controllers/BrandsController.cs-75-            if (entity == null) return NotFound();
+UserApi/Controllers/BrandsController.cs-76-
+UserApi/Controllers/BrandsController.cs-77-            _db.Brands.Remove(entity);
+UserApi/Controllers/BrandsController.cs-78-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/BrandsController.cs:79:            await _invalidation.InvalidateAdminCatalogAsync(ct);
+UserApi/Controllers/BrandsController.cs:80:            await _invalidation.InvalidateProductListsAsync(ct);
+UserApi/Controllers/BrandsController.cs-81-            return Ok();
+UserApi/Controllers/BrandsController.cs-82-        }
+UserApi/Controllers/BrandsController.cs-83-    }
+UserApi/Controllers/BrandsController.cs-84-}
+--
+UserApi/Controllers/StoreController.cs-33-            var name_fa = (dto.Name_fa ?? "").Trim();
+UserApi/Controllers/StoreController.cs-34-            if (string.IsNullOrWhiteSpace(name) && string.IsNullOrWhiteSpace(name_fa)) return BadRequest("Name is required");
+UserApi/Controllers/StoreController.cs-35-
+UserApi/Controllers/StoreController.cs-36-            var entity = new Store { Name = name, Name_fa = name_fa, Area = dto.Area?.Trim(), Address = dto.Address?.Trim() };
+UserApi/Controllers/StoreController.cs-37-            _db.Stores.Add(entity);
+UserApi/Controllers/StoreController.cs-38-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/StoreController.cs:39:            await _invalidation.InvalidateAdminCatalogAsync(ct);
+UserApi/Controllers/StoreController.cs-40-            return Ok(entity);
+UserApi/Controllers/StoreController.cs-41-        }
+UserApi/Controllers/StoreController.cs-42-
+UserApi/Controllers/StoreController.cs-43-        [HttpPut("stores/{id:int}")]
+UserApi/Controllers/StoreController.cs-44-        public async Task<IActionResult> UpdateStore(int id, [FromBody] UpsertStoreDto dto, CancellationToken ct)
+UserApi/Controllers/StoreController.cs-45-        {
+--
+UserApi/Controllers/StoreController.cs-53-
+UserApi/Controllers/StoreController.cs-54-            entity.Name = name;
+UserApi/Controllers/StoreController.cs-55-            entity.Name_fa = name_fa;
+UserApi/Controllers/StoreController.cs-56-            entity.Area = dto.Area?.Trim();
+UserApi/Controllers/StoreController.cs-57-            entity.Address = dto.Address?.Trim();
+UserApi/Controllers/StoreController.cs-58-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/StoreController.cs:59:            await _invalidation.InvalidateAdminCatalogAsync(ct);
+UserApi/Controllers/StoreController.cs-60-            return Ok(entity);
+UserApi/Controllers/StoreController.cs-61-        }
+UserApi/Controllers/StoreController.cs-62-
+UserApi/Controllers/StoreController.cs-63-        [HttpDelete("stores/{id:int}")]
+UserApi/Controllers/StoreController.cs-64-        public async Task<IActionResult> DeleteStore(int id, CancellationToken ct)
+UserApi/Controllers/StoreController.cs-65-        {
+--
+UserApi/Controllers/StoreController.cs-68-
+UserApi/Controllers/StoreController.cs-69-            var entity = await _db.Stores.FirstOrDefaultAsync(x => x.StoreId == id, ct);
+UserApi/Controllers/StoreController.cs-70-            if (entity == null) return NotFound();
+UserApi/Controllers/StoreController.cs-71-
+UserApi/Controllers/StoreController.cs-72-            _db.Stores.Remove(entity);
+UserApi/Controllers/StoreController.cs-73-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/StoreController.cs:74:            await _invalidation.InvalidateAdminCatalogAsync(ct);
+UserApi/Controllers/StoreController.cs-75-            return Ok();
+UserApi/Controllers/StoreController.cs-76-        }
+UserApi/Controllers/StoreController.cs-77-    }
+UserApi/Controllers/StoreController.cs-78-}
+--
+UserApi/Services/Cache/RedisCacheService.cs-23-    }
+UserApi/Services/Cache/RedisCacheService.cs-24-
+UserApi/Services/Cache/RedisCacheService.cs-25-    public async Task<T?> GetAsync<T>(string key, CancellationToken ct = default)
+UserApi/Services/Cache/RedisCacheService.cs-26-    {
+UserApi/Services/Cache/RedisCacheService.cs-27-        try
+UserApi/Services/Cache/RedisCacheService.cs-28-        {
+UserApi/Services/Cache/RedisCacheService.cs:29:            var json = await _cache.GetStringAsync(key, ct);
+UserApi/Services/Cache/RedisCacheService.cs-30-            if (json is null)
+UserApi/Services/Cache/RedisCacheService.cs-31-            {
+UserApi/Services/Cache/RedisCacheService.cs-32-                _logger.LogDebug("Cache miss for {CacheKey}", key);
+UserApi/Services/Cache/RedisCacheService.cs-33-                return default;
+UserApi/Services/Cache/RedisCacheService.cs-34-            }
+UserApi/Services/Cache/RedisCacheService.cs-35-            var value = JsonSerializer.Deserialize<T>(json, JsonOptions);
+--
+UserApi/Services/Cache/RedisCacheService.cs-46-    public async Task SetAsync<T>(string key, T value, TimeSpan? ttl = null, CancellationToken ct = default)
+UserApi/Services/Cache/RedisCacheService.cs-47-    {
+UserApi/Services/Cache/RedisCacheService.cs-48-        if (value is null) return;
+UserApi/Services/Cache/RedisCacheService.cs-49-        try
+UserApi/Services/Cache/RedisCacheService.cs-50-        {
+UserApi/Services/Cache/RedisCacheService.cs-51-            var json = JsonSerializer.Serialize(value, JsonOptions);
+UserApi/Services/Cache/RedisCacheService.cs:52:            await _cache.SetStringAsync(key, json, new DistributedCacheEntryOptions
+UserApi/Services/Cache/RedisCacheService.cs-53-            {
+UserApi/Services/Cache/RedisCacheService.cs-54-                AbsoluteExpirationRelativeToNow = ttl ?? _defaultExpiration
+UserApi/Services/Cache/RedisCacheService.cs-55-            }, ct);
+UserApi/Services/Cache/RedisCacheService.cs-56-            _logger.LogDebug("Cache set for {CacheKey}", key);
+UserApi/Services/Cache/RedisCacheService.cs-57-        }
+UserApi/Services/Cache/RedisCacheService.cs-58-        catch (Exception ex)
+--
+UserApi/Controllers/AdminBasketsController.cs-161-                SortOrder = dto.SortOrder,
+UserApi/Controllers/AdminBasketsController.cs-162-                IsActive = true
+UserApi/Controllers/AdminBasketsController.cs-163-            };
+UserApi/Controllers/AdminBasketsController.cs-164-
+UserApi/Controllers/AdminBasketsController.cs-165-            _db.BasketCategories.Add(entity);
+UserApi/Controllers/AdminBasketsController.cs-166-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminBasketsController.cs:167:            await _invalidation.InvalidateBasketListsAsync(ct);
+UserApi/Controllers/AdminBasketsController.cs-168-
+UserApi/Controllers/AdminBasketsController.cs-169-            return Ok(new { entity.BasketCategoryId });
+UserApi/Controllers/AdminBasketsController.cs-170-        }
+UserApi/Controllers/AdminBasketsController.cs-171-
+UserApi/Controllers/AdminBasketsController.cs-172-        [HttpPut("categories/{id:int}")]
+UserApi/Controllers/AdminBasketsController.cs-173-        public async Task<IActionResult> UpdateCategory(int id, [FromBody] UpdateBasketCategoryDto dto, CancellationToken ct)
+--
+UserApi/Controllers/AdminBasketsController.cs-187-            entity.Name = dto.Name;
+UserApi/Controllers/AdminBasketsController.cs-188-            entity.Description = dto.Description;
+UserApi/Controllers/AdminBasketsController.cs-189-            entity.SortOrder = dto.SortOrder;
+UserApi/Controllers/AdminBasketsController.cs-190-            entity.IsActive = dto.IsActive;
+UserApi/Controllers/AdminBasketsController.cs-191-
+UserApi/Controllers/AdminBasketsController.cs-192-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminBasketsController.cs:193:            await _invalidation.InvalidateBasketListsAsync(ct);
+UserApi/Controllers/AdminBasketsController.cs-194-            return Ok();
+UserApi/Controllers/AdminBasketsController.cs-195-        }
+UserApi/Controllers/AdminBasketsController.cs-196-
+UserApi/Controllers/AdminBasketsController.cs-197-        [HttpDelete("categories/{id:int}")]
+UserApi/Controllers/AdminBasketsController.cs-198-        public async Task<IActionResult> DeleteCategory(int id, CancellationToken ct)
+UserApi/Controllers/AdminBasketsController.cs-199-        {
+--
+UserApi/Controllers/AdminBasketsController.cs-205-
+UserApi/Controllers/AdminBasketsController.cs-206-            if (entity.Baskets.Any())
+UserApi/Controllers/AdminBasketsController.cs-207-                return BadRequest("This category has baskets and cannot be deleted");
+UserApi/Controllers/AdminBasketsController.cs-208-
+UserApi/Controllers/AdminBasketsController.cs-209-            _db.BasketCategories.Remove(entity);
+UserApi/Controllers/AdminBasketsController.cs-210-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminBasketsController.cs:211:            await _invalidation.InvalidateBasketListsAsync(ct);
+UserApi/Controllers/AdminBasketsController.cs-212-            return Ok();
+UserApi/Controllers/AdminBasketsController.cs-213-        }
+UserApi/Controllers/AdminBasketsController.cs-214-
+UserApi/Controllers/AdminBasketsController.cs-215-        // ==================== Baskets ====================
+UserApi/Controllers/AdminBasketsController.cs-216-
+UserApi/Controllers/AdminBasketsController.cs-217-        [HttpGet]
+--
+UserApi/Controllers/AdminBasketsController.cs-468-                    Note = string.IsNullOrWhiteSpace(item.Note) ? null : item.Note.Trim()
+UserApi/Controllers/AdminBasketsController.cs-469-                });
+UserApi/Controllers/AdminBasketsController.cs-470-            }
+UserApi/Controllers/AdminBasketsController.cs-471-
+UserApi/Controllers/AdminBasketsController.cs-472-            _db.ShoppingBaskets.Add(entity);
+UserApi/Controllers/AdminBasketsController.cs-473-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminBasketsController.cs:474:            await _invalidation.InvalidateBasketAsync(entity.ShoppingBasketId, ct);
+UserApi/Controllers/AdminBasketsController.cs-475-
+UserApi/Controllers/AdminBasketsController.cs-476-            return Ok(new { entity.ShoppingBasketId });
+UserApi/Controllers/AdminBasketsController.cs-477-        }
+UserApi/Controllers/AdminBasketsController.cs-478-
+UserApi/Controllers/AdminBasketsController.cs-479-        [HttpPut("{id:int}")]
+UserApi/Controllers/AdminBasketsController.cs-480-        public async Task<IActionResult> Update(int id, [FromBody] UpdateBasketDto dto, CancellationToken ct)
+--
+UserApi/Controllers/AdminBasketsController.cs-526-            basket.MaxTotalPriceIRR = dto.MaxTotalPriceIRR;
+UserApi/Controllers/AdminBasketsController.cs-527-            basket.PublishFrom = dto.PublishFrom;
+UserApi/Controllers/AdminBasketsController.cs-528-            basket.PublishTo = dto.PublishTo;
+UserApi/Controllers/AdminBasketsController.cs-529-            basket.UpdatedAt = DateTime.UtcNow;
+UserApi/Controllers/AdminBasketsController.cs-530-
+UserApi/Controllers/AdminBasketsController.cs-531-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminBasketsController.cs:532:            await _invalidation.InvalidateBasketAsync(id, ct);
+UserApi/Controllers/AdminBasketsController.cs-533-            return Ok();
+UserApi/Controllers/AdminBasketsController.cs-534-        }
+UserApi/Controllers/AdminBasketsController.cs-535-
+UserApi/Controllers/AdminBasketsController.cs-536-        [HttpDelete("{id:int}")]
+UserApi/Controllers/AdminBasketsController.cs-537-        public async Task<IActionResult> Delete(int id, CancellationToken ct)
+UserApi/Controllers/AdminBasketsController.cs-538-        {
+UserApi/Controllers/AdminBasketsController.cs-539-            var basket = await _db.ShoppingBaskets.FirstOrDefaultAsync(x => x.ShoppingBasketId == id, ct);
+UserApi/Controllers/AdminBasketsController.cs-540-            if (basket == null) return NotFound();
+UserApi/Controllers/AdminBasketsController.cs-541-
+UserApi/Controllers/AdminBasketsController.cs-542-            _db.ShoppingBaskets.Remove(basket);
+UserApi/Controllers/AdminBasketsController.cs-543-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminBasketsController.cs:544:            await _invalidation.InvalidateBasketAsync(id, ct);
+UserApi/Controllers/AdminBasketsController.cs-545-            return Ok();
+UserApi/Controllers/AdminBasketsController.cs-546-        }
+UserApi/Controllers/AdminBasketsController.cs-547-
+UserApi/Controllers/AdminBasketsController.cs-548-        [HttpPatch("{id:int}/publish")]
+UserApi/Controllers/AdminBasketsController.cs-549-        public async Task<IActionResult> SetPublish(int id, [FromBody] SetPublishDto dto, CancellationToken ct)
+UserApi/Controllers/AdminBasketsController.cs-550-        {
+--
+UserApi/Controllers/AdminBasketsController.cs-552-            if (basket == null) return NotFound();
+UserApi/Controllers/AdminBasketsController.cs-553-
+UserApi/Controllers/AdminBasketsController.cs-554-            basket.IsPublished = dto.IsPublished;
+UserApi/Controllers/AdminBasketsController.cs-555-            basket.UpdatedAt = DateTime.UtcNow;
+UserApi/Controllers/AdminBasketsController.cs-556-
+UserApi/Controllers/AdminBasketsController.cs-557-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminBasketsController.cs:558:            await _invalidation.InvalidateBasketAsync(id, ct);
+UserApi/Controllers/AdminBasketsController.cs-559-            return Ok();
+UserApi/Controllers/AdminBasketsController.cs-560-        }
+UserApi/Controllers/AdminBasketsController.cs-561-
+UserApi/Controllers/AdminBasketsController.cs-562-        [HttpPatch("{id:int}/active")]
+UserApi/Controllers/AdminBasketsController.cs-563-        public async Task<IActionResult> SetActive(int id, [FromBody] SetActiveBasketDto dto, CancellationToken ct)
+UserApi/Controllers/AdminBasketsController.cs-564-        {
+--
+UserApi/Controllers/AdminBasketsController.cs-566-            if (basket == null) return NotFound();
+UserApi/Controllers/AdminBasketsController.cs-567-
+UserApi/Controllers/AdminBasketsController.cs-568-            basket.IsActive = dto.IsActive;
+UserApi/Controllers/AdminBasketsController.cs-569-            basket.UpdatedAt = DateTime.UtcNow;
+UserApi/Controllers/AdminBasketsController.cs-570-
+UserApi/Controllers/AdminBasketsController.cs-571-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminBasketsController.cs:572:            await _invalidation.InvalidateBasketAsync(id, ct);
+UserApi/Controllers/AdminBasketsController.cs-573-            return Ok();
+UserApi/Controllers/AdminBasketsController.cs-574-        }
+UserApi/Controllers/AdminBasketsController.cs-575-
+UserApi/Controllers/AdminBasketsController.cs-576-        // ==================== Basket Items ====================
+UserApi/Controllers/AdminBasketsController.cs-577-
+UserApi/Controllers/AdminBasketsController.cs-578-        [HttpPost("{id:int}/items")]
+--
+UserApi/Controllers/AdminBasketsController.cs-617-            };
+UserApi/Controllers/AdminBasketsController.cs-618-
+UserApi/Controllers/AdminBasketsController.cs-619-            _db.shoppingBasketItems.Add(item);
+UserApi/Controllers/AdminBasketsController.cs-620-            basket.UpdatedAt = DateTime.UtcNow;
+UserApi/Controllers/AdminBasketsController.cs-621-
+UserApi/Controllers/AdminBasketsController.cs-622-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminBasketsController.cs:623:            await _invalidation.InvalidateBasketAsync(id, ct);
+UserApi/Controllers/AdminBasketsController.cs-624-            return Ok(new { item.ShoppingBasketItemId });
+UserApi/Controllers/AdminBasketsController.cs-625-        }
+UserApi/Controllers/AdminBasketsController.cs-626-
+UserApi/Controllers/AdminBasketsController.cs-627-        [HttpPut("{id:int}/items/{itemId:int}")]
+UserApi/Controllers/AdminBasketsController.cs-628-        public async Task<IActionResult> UpdateItem(int id, int itemId, [FromBody] UpdateBasketItemDto dto, CancellationToken ct)
+UserApi/Controllers/AdminBasketsController.cs-629-        {
+--
+UserApi/Controllers/AdminBasketsController.cs-654-            item.Note = string.IsNullOrWhiteSpace(dto.Note) ? null : dto.Note.Trim();
+UserApi/Controllers/AdminBasketsController.cs-655-
+UserApi/Controllers/AdminBasketsController.cs-656-            var basket = await _db.ShoppingBaskets.FirstOrDefaultAsync(x => x.ShoppingBasketId == id, ct);
+UserApi/Controllers/AdminBasketsController.cs-657-            if (basket != null) basket.UpdatedAt = DateTime.UtcNow;
+UserApi/Controllers/AdminBasketsController.cs-658-
+UserApi/Controllers/AdminBasketsController.cs-659-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminBasketsController.cs:660:            await _invalidation.InvalidateBasketAsync(id, ct);
+UserApi/Controllers/AdminBasketsController.cs-661-            return Ok();
+UserApi/Controllers/AdminBasketsController.cs-662-        }
+UserApi/Controllers/AdminBasketsController.cs-663-
+UserApi/Controllers/AdminBasketsController.cs-664-        [HttpDelete("{id:int}/items/{itemId:int}")]
+UserApi/Controllers/AdminBasketsController.cs-665-        public async Task<IActionResult> RemoveItem(int id, int itemId, CancellationToken ct)
+UserApi/Controllers/AdminBasketsController.cs-666-        {
+--
+UserApi/Controllers/AdminBasketsController.cs-672-            _db.shoppingBasketItems.Remove(item);
+UserApi/Controllers/AdminBasketsController.cs-673-
+UserApi/Controllers/AdminBasketsController.cs-674-            var basket = await _db.ShoppingBaskets.FirstOrDefaultAsync(x => x.ShoppingBasketId == id, ct);
+UserApi/Controllers/AdminBasketsController.cs-675-            if (basket != null) basket.UpdatedAt = DateTime.UtcNow;
+UserApi/Controllers/AdminBasketsController.cs-676-
+UserApi/Controllers/AdminBasketsController.cs-677-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminBasketsController.cs:678:            await _invalidation.InvalidateBasketAsync(id, ct);
+UserApi/Controllers/AdminBasketsController.cs-679-            return Ok();
+UserApi/Controllers/AdminBasketsController.cs-680-        }
+UserApi/Controllers/AdminBasketsController.cs-681-    }
+UserApi/Controllers/AdminBasketsController.cs-682-}
+--
+UserApi/Controllers/CategoryController.cs-23-            _cache = cache;
+UserApi/Controllers/CategoryController.cs-24-            _invalidation = invalidation;
+UserApi/Controllers/CategoryController.cs-25-        }
+UserApi/Controllers/CategoryController.cs-26-        [HttpGet("categories")]
+UserApi/Controllers/CategoryController.cs-27-        public async Task<IActionResult> Categories(CancellationToken ct)
+UserApi/Controllers/CategoryController.cs-28-        {
+UserApi/Controllers/CategoryController.cs:29:            var version = await _invalidation.GetVersionAsync(CacheKeys.CategoryTreeVersion, ct);
+UserApi/Controllers/CategoryController.cs-30-            var key = CacheKeys.CategoryTree(version);
+UserApi/Controllers/CategoryController.cs:31:            var cached = await _cache.GetAsync<List<CategoryTreeDto>>(key, ct);
+UserApi/Controllers/CategoryController.cs-32-            if (cached is not null) return Ok(cached);
+UserApi/Controllers/CategoryController.cs-33-
+UserApi/Controllers/CategoryController.cs-34-            var categoriesFlat = await _db.Categories
+UserApi/Controllers/CategoryController.cs-35-            .AsNoTracking()
+UserApi/Controllers/CategoryController.cs-36-            .Select(c => new CategoryTreeDto
+UserApi/Controllers/CategoryController.cs-37-            {
+--
+UserApi/Controllers/CategoryController.cs-42-                IconName = c.IconName,
+UserApi/Controllers/CategoryController.cs-43-                Description = c.Description
+UserApi/Controllers/CategoryController.cs-44-            })
+UserApi/Controllers/CategoryController.cs-45-            .ToListAsync(ct);
+UserApi/Controllers/CategoryController.cs-46-
+UserApi/Controllers/CategoryController.cs-47-            var categoriesTree = BuildTree(categoriesFlat);
+UserApi/Controllers/CategoryController.cs:48:            await _cache.SetAsync(key, categoriesTree, CacheTtls.CategoryTree, ct);
+UserApi/Controllers/CategoryController.cs-49-            return Ok(categoriesTree);
+UserApi/Controllers/CategoryController.cs-50-        }
+UserApi/Controllers/CategoryController.cs-51-
+UserApi/Controllers/CategoryController.cs-52-private static List<CategoryTreeDto> BuildTree(
+UserApi/Controllers/CategoryController.cs-53-    List<CategoryTreeDto> categories)
+UserApi/Controllers/CategoryController.cs-54-{
+--
+UserApi/Controllers/CategoryController.cs-93-                Description = dto.Description,
+UserApi/Controllers/CategoryController.cs-94-                ParentCategoryId = dto.ParentCategoryId
+UserApi/Controllers/CategoryController.cs-95-            };
+UserApi/Controllers/CategoryController.cs-96-
+UserApi/Controllers/CategoryController.cs-97-            _db.Categories.Add(entity);
+UserApi/Controllers/CategoryController.cs-98-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/CategoryController.cs:99:            await _invalidation.InvalidateCategoryAsync(ct);
+UserApi/Controllers/CategoryController.cs-100-            return Ok(entity);
+UserApi/Controllers/CategoryController.cs-101-        }
+UserApi/Controllers/CategoryController.cs-102-
+UserApi/Controllers/CategoryController.cs-103-        [HttpPut("category/{id:int}")]
+UserApi/Controllers/CategoryController.cs-104-        public async Task<IActionResult> UpdateCategory(int id, [FromBody] CreateCategoryDTO dto, CancellationToken ct)
+UserApi/Controllers/CategoryController.cs-105-        {
+--
+UserApi/Controllers/CategoryController.cs-112-            if (dto.ParentCategoryId is not null && !await _db.Categories.AnyAsync(x => x.CategoryId == dto.ParentCategoryId, ct))
+UserApi/Controllers/CategoryController.cs-113-                return BadRequest("ParentCategoryId not found");
+UserApi/Controllers/CategoryController.cs-114-
+UserApi/Controllers/CategoryController.cs-115-            entity.Name = name;
+UserApi/Controllers/CategoryController.cs-116-            entity.ParentCategoryId = dto.ParentCategoryId;
+UserApi/Controllers/CategoryController.cs-117-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/CategoryController.cs:118:            await _invalidation.InvalidateCategoryAsync(ct);
+UserApi/Controllers/CategoryController.cs-119-            return Ok(entity);
+UserApi/Controllers/CategoryController.cs-120-        }
+UserApi/Controllers/CategoryController.cs-121-
+UserApi/Controllers/CategoryController.cs-122-        [HttpDelete("category/{id:int}")]
+UserApi/Controllers/CategoryController.cs-123-        public async Task<IActionResult> DeleteCategory(int id, CancellationToken ct)
+UserApi/Controllers/CategoryController.cs-124-        {
+--
+UserApi/Controllers/CategoryController.cs-130-
+UserApi/Controllers/CategoryController.cs-131-            var entity = await _db.Categories.FirstOrDefaultAsync(x => x.CategoryId == id, ct);
+UserApi/Controllers/CategoryController.cs-132-            if (entity == null) return NotFound();
+UserApi/Controllers/CategoryController.cs-133-
+UserApi/Controllers/CategoryController.cs-134-            _db.Categories.Remove(entity);
+UserApi/Controllers/CategoryController.cs-135-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/CategoryController.cs:136:            await _invalidation.InvalidateCategoryAsync(ct);
+UserApi/Controllers/CategoryController.cs-137-            return Ok();
+UserApi/Controllers/CategoryController.cs-138-        }
+UserApi/Controllers/CategoryController.cs-139-    }
+UserApi/Controllers/CategoryController.cs-140-}
+--
+UserApi/Controllers/UnitController.cs-44-                Name_fa = name_fa,
+UserApi/Controllers/UnitController.cs-45-                Symbol = dto.Symbol?.Trim(),
+UserApi/Controllers/UnitController.cs-46-                Description = dto.Description
+UserApi/Controllers/UnitController.cs-47-            };
+UserApi/Controllers/UnitController.cs-48-            _db.Units.Add(entity);
+UserApi/Controllers/UnitController.cs-49-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/UnitController.cs:50:            await _invalidation.InvalidateAdminCatalogAsync(ct);
+UserApi/Controllers/UnitController.cs:51:            await _invalidation.InvalidateProductListsAsync(ct);
+UserApi/Controllers/UnitController.cs-52-            return Ok(entity);
+UserApi/Controllers/UnitController.cs-53-        }
+UserApi/Controllers/UnitController.cs-54-
+UserApi/Controllers/UnitController.cs-55-        [HttpPut("units/{id:int}")]
+UserApi/Controllers/UnitController.cs-56-        public async Task<IActionResult> UpdateUnit(int id, [FromBody] UserUnitDto dto, CancellationToken ct)
+UserApi/Controllers/UnitController.cs-57-        {
+--
+UserApi/Controllers/UnitController.cs-65-            if (await _db.Units.AnyAsync(x => x.Name == name, ct))
+UserApi/Controllers/UnitController.cs-66-                return Error(UnitErrors.AlreadyExists);
+UserApi/Controllers/UnitController.cs-67-
+UserApi/Controllers/UnitController.cs-68-            entity.Name = name;
+UserApi/Controllers/UnitController.cs-69-            entity.Symbol = dto.Symbol?.Trim();
+UserApi/Controllers/UnitController.cs-70-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/UnitController.cs:71:            await _invalidation.InvalidateAdminCatalogAsync(ct);
+UserApi/Controllers/UnitController.cs:72:            await _invalidation.InvalidateProductListsAsync(ct);
+UserApi/Controllers/UnitController.cs-73-            return Ok(entity);
+UserApi/Controllers/UnitController.cs-74-        }
+UserApi/Controllers/UnitController.cs-75-
+UserApi/Controllers/UnitController.cs-76-        [HttpDelete("units/{id:int}")]
+UserApi/Controllers/UnitController.cs-77-        public async Task<IActionResult> DeleteUnit(int id, CancellationToken ct)
+UserApi/Controllers/UnitController.cs-78-        {
+--
+UserApi/Controllers/UnitController.cs-82-            var entity = await _db.Units.FirstOrDefaultAsync(x => x.UnitId == id, ct);
+UserApi/Controllers/UnitController.cs-83-            if (entity == null)
+UserApi/Controllers/UnitController.cs-84-                return NotFoundError(UnitErrors.NotFound);
+UserApi/Controllers/UnitController.cs-85-
+UserApi/Controllers/UnitController.cs-86-            _db.Units.Remove(entity);
+UserApi/Controllers/UnitController.cs-87-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/UnitController.cs:88:            await _invalidation.InvalidateAdminCatalogAsync(ct);
+UserApi/Controllers/UnitController.cs:89:            await _invalidation.InvalidateProductListsAsync(ct);
+UserApi/Controllers/UnitController.cs-90-            return Ok();
+UserApi/Controllers/UnitController.cs-91-        }
+UserApi/Controllers/UnitController.cs-92-        private IActionResult Error(ErrorDefinition error)
+UserApi/Controllers/UnitController.cs-93-        {
+UserApi/Controllers/UnitController.cs-94-            return BadRequest(new
+UserApi/Controllers/UnitController.cs-95-            {
+--
+UserApi/Controllers/AdminCatalogController.cs-29-        }
+UserApi/Controllers/AdminCatalogController.cs-30-
+UserApi/Controllers/AdminCatalogController.cs-31-        // -------------------- Lookups for operator UI --------------------
+UserApi/Controllers/AdminCatalogController.cs-32-        [HttpGet("lookups")]
+UserApi/Controllers/AdminCatalogController.cs-33-        public async Task<IActionResult> GetLookups(CancellationToken ct)
+UserApi/Controllers/AdminCatalogController.cs-34-        {
+UserApi/Controllers/AdminCatalogController.cs:35:            var version = await _invalidation.GetVersionAsync(CacheKeys.AdminCatalogLookupsVersion, ct);
+UserApi/Controllers/AdminCatalogController.cs-36-            var key = CacheKeys.AdminCatalogLookups(version);
+UserApi/Controllers/AdminCatalogController.cs:37:            var cached = await _cache.GetAsync<System.Text.Json.JsonElement?>(key, ct);
+UserApi/Controllers/AdminCatalogController.cs-38-            if (cached.HasValue) return Ok(cached.Value);
+UserApi/Controllers/AdminCatalogController.cs-39-
+UserApi/Controllers/AdminCatalogController.cs-40-            var categories = await _db.Categories
+UserApi/Controllers/AdminCatalogController.cs-41-                .AsNoTracking()
+UserApi/Controllers/AdminCatalogController.cs-42-                .OrderBy(x => x.ParentCategoryId).ThenBy(x => x.Name)
+UserApi/Controllers/AdminCatalogController.cs-43-                .Select(x => new { x.CategoryId, x.ParentCategoryId, x.Name, x.Name_fa, x.IconName, x.Description })
+--
+UserApi/Controllers/AdminCatalogController.cs-69-                brands,
+UserApi/Controllers/AdminCatalogController.cs-70-                units,
+UserApi/Controllers/AdminCatalogController.cs-71-                suppliers,
+UserApi/Controllers/AdminCatalogController.cs-72-                stores,
+UserApi/Controllers/AdminCatalogController.cs-73-                priceLists
+UserApi/Controllers/AdminCatalogController.cs-74-            };
+UserApi/Controllers/AdminCatalogController.cs:75:            await _cache.SetAsync(
+UserApi/Controllers/AdminCatalogController.cs-76-                key,
+UserApi/Controllers/AdminCatalogController.cs-77-                JsonSerializer.SerializeToElement(response, CacheJsonOptions),
+UserApi/Controllers/AdminCatalogController.cs-78-                CacheTtls.AdminCatalogLookups,
+UserApi/Controllers/AdminCatalogController.cs-79-                ct);
+UserApi/Controllers/AdminCatalogController.cs-80-            return Ok(response);
+UserApi/Controllers/AdminCatalogController.cs-81-        }
+--
+UserApi/Controllers/AdminCatalogController.cs-95-            if (string.IsNullOrWhiteSpace(name)) return BadRequest("Name is required");
+UserApi/Controllers/AdminCatalogController.cs-96-            if (await _db.PriceLists.AnyAsync(x => x.Name == name, ct)) return BadRequest("PriceList name already exists");
+UserApi/Controllers/AdminCatalogController.cs-97-
+UserApi/Controllers/AdminCatalogController.cs-98-            var entity = new PriceList { Name = name, Currency = string.IsNullOrWhiteSpace(dto.Currency) ? "IRR" : dto.Currency.Trim(), IsActive = dto.IsActive };
+UserApi/Controllers/AdminCatalogController.cs-99-            _db.PriceLists.Add(entity);
+UserApi/Controllers/AdminCatalogController.cs-100-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminCatalogController.cs:101:            await _invalidation.InvalidateAdminCatalogAsync(ct);
+UserApi/Controllers/AdminCatalogController.cs-102-            return Ok(entity);
+UserApi/Controllers/AdminCatalogController.cs-103-        }
+UserApi/Controllers/AdminCatalogController.cs-104-
+UserApi/Controllers/AdminCatalogController.cs-105-        [HttpPut("pricelists/{id:int}")]
+UserApi/Controllers/AdminCatalogController.cs-106-        public async Task<IActionResult> UpdatePriceList(int id, [FromBody] UpsertPriceListDto dto, CancellationToken ct)
+UserApi/Controllers/AdminCatalogController.cs-107-        {
+--
+UserApi/Controllers/AdminCatalogController.cs-113-            if (await _db.PriceLists.AnyAsync(x => x.PriceListId != id && x.Name == name, ct)) return BadRequest("PriceList name already exists");
+UserApi/Controllers/AdminCatalogController.cs-114-
+UserApi/Controllers/AdminCatalogController.cs-115-            entity.Name = name;
+UserApi/Controllers/AdminCatalogController.cs-116-            entity.Currency = string.IsNullOrWhiteSpace(dto.Currency) ? entity.Currency : dto.Currency.Trim();
+UserApi/Controllers/AdminCatalogController.cs-117-            entity.IsActive = dto.IsActive;
+UserApi/Controllers/AdminCatalogController.cs-118-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminCatalogController.cs:119:            await _invalidation.InvalidateAdminCatalogAsync(ct);
+UserApi/Controllers/AdminCatalogController.cs-120-            return Ok(entity);
+UserApi/Controllers/AdminCatalogController.cs-121-        }
+UserApi/Controllers/AdminCatalogController.cs-122-
+UserApi/Controllers/AdminCatalogController.cs-123-        [HttpDelete("pricelists/{id:int}")]
+UserApi/Controllers/AdminCatalogController.cs-124-        public async Task<IActionResult> DeletePriceList(int id, CancellationToken ct)
+UserApi/Controllers/AdminCatalogController.cs-125-        {
+--
+UserApi/Controllers/AdminCatalogController.cs-128-
+UserApi/Controllers/AdminCatalogController.cs-129-            var entity = await _db.PriceLists.FirstOrDefaultAsync(x => x.PriceListId == id, ct);
+UserApi/Controllers/AdminCatalogController.cs-130-            if (entity == null) return NotFound();
+UserApi/Controllers/AdminCatalogController.cs-131-
+UserApi/Controllers/AdminCatalogController.cs-132-            _db.PriceLists.Remove(entity);
+UserApi/Controllers/AdminCatalogController.cs-133-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminCatalogController.cs:134:            await _invalidation.InvalidateAdminCatalogAsync(ct);
+UserApi/Controllers/AdminCatalogController.cs-135-            return Ok();
+UserApi/Controllers/AdminCatalogController.cs-136-        }
+UserApi/Controllers/AdminCatalogController.cs-137-    }
+UserApi/Controllers/AdminCatalogController.cs-138-}
+--
+UserApi/Controllers/SuppliersController.cs-48-                IsImporter = dto.IsImporter,
+UserApi/Controllers/SuppliersController.cs-49-                City = dto.City,
+UserApi/Controllers/SuppliersController.cs-50-                Address = dto.Address
+UserApi/Controllers/SuppliersController.cs-51-            };
+UserApi/Controllers/SuppliersController.cs-52-            _db.Suppliers.Add(entity);
+UserApi/Controllers/SuppliersController.cs-53-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/SuppliersController.cs:54:            await _invalidation.InvalidateAdminCatalogAsync(ct);
+UserApi/Controllers/SuppliersController.cs-55-            return Ok(entity);
+UserApi/Controllers/SuppliersController.cs-56-        }
+UserApi/Controllers/SuppliersController.cs-57-
+UserApi/Controllers/SuppliersController.cs-58-        [HttpPut("suppliers/{id:int}")]
+UserApi/Controllers/SuppliersController.cs-59-        public async Task<IActionResult> UpdateSupplier(int id, [FromBody] SupplierDTO dto, CancellationToken ct)
+UserApi/Controllers/SuppliersController.cs-60-        {
+--
+UserApi/Controllers/SuppliersController.cs-69-            entity.Name_fa = name_fa;
+UserApi/Controllers/SuppliersController.cs-70-            entity.Phone = dto.Phone;
+UserApi/Controllers/SuppliersController.cs-71-            entity.IsImporter = dto.IsImporter;
+UserApi/Controllers/SuppliersController.cs-72-            entity.City = dto.City;
+UserApi/Controllers/SuppliersController.cs-73-            entity.Address = dto.Address;
+UserApi/Controllers/SuppliersController.cs-74-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/SuppliersController.cs:75:            await _invalidation.InvalidateAdminCatalogAsync(ct);
+UserApi/Controllers/SuppliersController.cs-76-            return Ok(entity);
+UserApi/Controllers/SuppliersController.cs-77-        }
+UserApi/Controllers/SuppliersController.cs-78-
+UserApi/Controllers/SuppliersController.cs-79-        [HttpDelete("suppliers/{id:int}")]
+UserApi/Controllers/SuppliersController.cs-80-        public async Task<IActionResult> DeleteSupplier(int id, CancellationToken ct)
+UserApi/Controllers/SuppliersController.cs-81-        {
+--
+UserApi/Controllers/SuppliersController.cs-84-
+UserApi/Controllers/SuppliersController.cs-85-            var entity = await _db.Suppliers.FirstOrDefaultAsync(x => x.SupplierId == id, ct);
+UserApi/Controllers/SuppliersController.cs-86-            if (entity == null) return NotFound();
+UserApi/Controllers/SuppliersController.cs-87-
+UserApi/Controllers/SuppliersController.cs-88-            _db.Suppliers.Remove(entity);
+UserApi/Controllers/SuppliersController.cs-89-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/SuppliersController.cs:90:            await _invalidation.InvalidateAdminCatalogAsync(ct);
+UserApi/Controllers/SuppliersController.cs-91-            return Ok();
+UserApi/Controllers/SuppliersController.cs-92-        }
+UserApi/Controllers/SuppliersController.cs-93-    }
+UserApi/Controllers/SuppliersController.cs-94-}
+--
+UserApi/Controllers/AdminProductsController.cs-163-            {
+UserApi/Controllers/AdminProductsController.cs-164-                p.Barcodes.Add(new ProductBarcode { Barcode = bcs[i], BarcodeType = "EAN", IsPrimary = i == 0 });
+UserApi/Controllers/AdminProductsController.cs-165-            }
+UserApi/Controllers/AdminProductsController.cs-166-
+UserApi/Controllers/AdminProductsController.cs-167-            _db.Products.Add(p);
+UserApi/Controllers/AdminProductsController.cs-168-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminProductsController.cs:169:            await _invalidation.InvalidateProductAsync(p.ProductId, ct);
+UserApi/Controllers/AdminProductsController.cs-170-            return Ok(new { p.ProductId });
+UserApi/Controllers/AdminProductsController.cs-171-        }
+UserApi/Controllers/AdminProductsController.cs-172-
+UserApi/Controllers/AdminProductsController.cs-173-        // -------------------- Create (resolve by codes/names) --------------------
+UserApi/Controllers/AdminProductsController.cs-174-        public class CreateProductByCodeDto
+UserApi/Controllers/AdminProductsController.cs-175-        {
+--
+UserApi/Controllers/AdminProductsController.cs-250-            {
+UserApi/Controllers/AdminProductsController.cs-251-                p.Barcodes.Add(new ProductBarcode { Barcode = bcs[i], BarcodeType = "EAN", IsPrimary = i == 0 });
+UserApi/Controllers/AdminProductsController.cs-252-            }
+UserApi/Controllers/AdminProductsController.cs-253-
+UserApi/Controllers/AdminProductsController.cs-254-            _db.Products.Add(p);
+UserApi/Controllers/AdminProductsController.cs-255-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminProductsController.cs:256:            await _invalidation.InvalidateProductAsync(p.ProductId, ct);
+UserApi/Controllers/AdminProductsController.cs-257-            return Ok(new { p.ProductId });
+UserApi/Controllers/AdminProductsController.cs-258-        }
+UserApi/Controllers/AdminProductsController.cs-259-
+UserApi/Controllers/AdminProductsController.cs-260-        // -------------------- Update basic fields --------------------
+UserApi/Controllers/AdminProductsController.cs-261-        public class UpdateProductDto
+UserApi/Controllers/AdminProductsController.cs-262-        {
+--
+UserApi/Controllers/AdminProductsController.cs-304-            p.IsPerishable = dto.IsPerishable;
+UserApi/Controllers/AdminProductsController.cs-305-            p.IsQuickExpire = dto.IsQuickExpire;
+UserApi/Controllers/AdminProductsController.cs-306-            p.ShelfLifeDays = dto.ShelfLifeDays;
+UserApi/Controllers/AdminProductsController.cs-307-            p.MinStockAlert = dto.MinStockAlert;
+UserApi/Controllers/AdminProductsController.cs-308-
+UserApi/Controllers/AdminProductsController.cs-309-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminProductsController.cs:310:            await _invalidation.InvalidateProductAsync(id, ct);
+UserApi/Controllers/AdminProductsController.cs-311-            return Ok();
+UserApi/Controllers/AdminProductsController.cs-312-        }
+UserApi/Controllers/AdminProductsController.cs-313-
+UserApi/Controllers/AdminProductsController.cs-314-        // -------------------- Activate/Deactivate --------------------
+UserApi/Controllers/AdminProductsController.cs-315-        public record SetActiveProductDto(bool IsActive);
+UserApi/Controllers/AdminProductsController.cs-316-
+--
+UserApi/Controllers/AdminProductsController.cs-318-        public async Task<IActionResult> SetActive(int id, [FromBody] SetActiveProductDto dto, CancellationToken ct)
+UserApi/Controllers/AdminProductsController.cs-319-        {
+UserApi/Controllers/AdminProductsController.cs-320-            var p = await _db.Products.FirstOrDefaultAsync(x => x.ProductId == id, ct);
+UserApi/Controllers/AdminProductsController.cs-321-            if (p == null) return NotFound();
+UserApi/Controllers/AdminProductsController.cs-322-            p.IsActive = dto.IsActive;
+UserApi/Controllers/AdminProductsController.cs-323-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminProductsController.cs:324:            await _invalidation.InvalidateProductAsync(id, ct);
+UserApi/Controllers/AdminProductsController.cs-325-            return Ok();
+UserApi/Controllers/AdminProductsController.cs-326-        }
+UserApi/Controllers/AdminProductsController.cs-327-
+UserApi/Controllers/AdminProductsController.cs-328-        // -------------------- Barcodes --------------------
+UserApi/Controllers/AdminProductsController.cs-329-        public record AddBarcodeDto(string Barcode, bool IsPrimary = false, string BarcodeType = "EAN");
+UserApi/Controllers/AdminProductsController.cs-330-
+--
+UserApi/Controllers/AdminProductsController.cs-350-                Barcode = bc,
+UserApi/Controllers/AdminProductsController.cs-351-                BarcodeType = string.IsNullOrWhiteSpace(dto.BarcodeType) ? "EAN" : dto.BarcodeType.Trim(),
+UserApi/Controllers/AdminProductsController.cs-352-                IsPrimary = dto.IsPrimary
+UserApi/Controllers/AdminProductsController.cs-353-            });
+UserApi/Controllers/AdminProductsController.cs-354-
+UserApi/Controllers/AdminProductsController.cs-355-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminProductsController.cs:356:            await _invalidation.InvalidateProductAsync(id, ct);
+UserApi/Controllers/AdminProductsController.cs-357-            return Ok();
+UserApi/Controllers/AdminProductsController.cs-358-        }
+UserApi/Controllers/AdminProductsController.cs-359-
+UserApi/Controllers/AdminProductsController.cs-360-        [HttpDelete("{id:int}/barcodes/{barcodeId:int}")]
+UserApi/Controllers/AdminProductsController.cs-361-        public async Task<IActionResult> RemoveBarcode(int id, int barcodeId, CancellationToken ct)
+UserApi/Controllers/AdminProductsController.cs-362-        {
+UserApi/Controllers/AdminProductsController.cs-363-            var bc = await _db.ProductBarcodes.FirstOrDefaultAsync(x => x.ProductId == id && x.BarcodeId == barcodeId, ct);
+UserApi/Controllers/AdminProductsController.cs-364-            if (bc == null) return NotFound();
+UserApi/Controllers/AdminProductsController.cs-365-            _db.ProductBarcodes.Remove(bc);
+UserApi/Controllers/AdminProductsController.cs-366-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminProductsController.cs:367:            await _invalidation.InvalidateProductAsync(id, ct);
+UserApi/Controllers/AdminProductsController.cs-368-            return Ok();
+UserApi/Controllers/AdminProductsController.cs-369-        }
+UserApi/Controllers/AdminProductsController.cs-370-
+UserApi/Controllers/AdminProductsController.cs-371-        // -------------------- Pricing (sets new active price + logs change) --------------------
+UserApi/Controllers/AdminProductsController.cs-372-        public record SetPriceDto(int PriceListId, long PriceIRR, string? Reason);
+UserApi/Controllers/AdminProductsController.cs-373-
+--
+UserApi/Controllers/AdminProductsController.cs-413-                ChangedBy = User?.Identity?.Name ?? "operator",
+UserApi/Controllers/AdminProductsController.cs-414-                Reason = string.IsNullOrWhiteSpace(dto.Reason) ? "Manual price set" : dto.Reason.Trim()
+UserApi/Controllers/AdminProductsController.cs-415-            });
+UserApi/Controllers/AdminProductsController.cs-416-
+UserApi/Controllers/AdminProductsController.cs-417-            await _db.SaveChangesAsync(ct);
+UserApi/Controllers/AdminProductsController.cs-418-            await tx.CommitAsync(ct);
+UserApi/Controllers/AdminProductsController.cs:419:            await _invalidation.InvalidateProductAsync(id, ct);
+UserApi/Controllers/AdminProductsController.cs-420-            return Ok();
+UserApi/Controllers/AdminProductsController.cs-421-        }
+UserApi/Controllers/AdminProductsController.cs-422-
+UserApi/Controllers/AdminProductsController.cs-423-        // -------------------- Inventory lots --------------------
+UserApi/Controllers/AdminProductsController.cs-424-        public class AddInventoryLotDto
+UserApi/Controllers/AdminProductsController.cs-425-        {
+--
+UserApi/Controllers/CatalogController.cs-48-            return Ok(items);
+UserApi/Controllers/CatalogController.cs-49-        }
+UserApi/Controllers/CatalogController.cs-50-
+UserApi/Controllers/CatalogController.cs-51-        [HttpGet("categories")]
+UserApi/Controllers/CatalogController.cs-52-        public async Task<IActionResult> Categories(CancellationToken ct)
+UserApi/Controllers/CatalogController.cs-53-        {
+UserApi/Controllers/CatalogController.cs:54:            var version = await _invalidation.GetVersionAsync(CacheKeys.CategoryTreeVersion, ct);
+UserApi/Controllers/CatalogController.cs-55-            var key = CacheKeys.CategoryTree(version);
+UserApi/Controllers/CatalogController.cs:56:            var cached = await _cache.GetAsync<List<CategoryTreeDto>>(key, ct);
+UserApi/Controllers/CatalogController.cs-57-            if (cached is not null) return Ok(cached);
+UserApi/Controllers/CatalogController.cs-58-
+UserApi/Controllers/CatalogController.cs-59-            var items = await _db.Categories.AsNoTracking()
+UserApi/Controllers/CatalogController.cs-60-                .OrderBy(x => x.ParentCategoryId).ThenBy(category => category.Name)
+UserApi/Controllers/CatalogController.cs-61-                .Select(category => new CategoryTreeDto
+UserApi/Controllers/CatalogController.cs-62-                {
+--
+UserApi/Controllers/CatalogController.cs-66-                    Name_fa = category.Name_fa,
+UserApi/Controllers/CatalogController.cs-67-                    IconName = category.IconName,
+UserApi/Controllers/CatalogController.cs-68-                    Description = category.Description
+UserApi/Controllers/CatalogController.cs-69-                })
+UserApi/Controllers/CatalogController.cs-70-                .ToListAsync(ct);
+UserApi/Controllers/CatalogController.cs-71-            var categoriesTree = TreeHelper.BuildTree(items);
+UserApi/Controllers/CatalogController.cs:72:            await _cache.SetAsync(key, categoriesTree, CacheTtls.CategoryTree, ct);
+UserApi/Controllers/CatalogController.cs-73-            return Ok(categoriesTree);
+UserApi/Controllers/CatalogController.cs-74-        }
+UserApi/Controllers/CatalogController.cs-75-
+UserApi/Controllers/CatalogController.cs-76-[HttpGet("baskets")]        
+UserApi/Controllers/CatalogController.cs-77-public async Task<IActionResult> List(
+UserApi/Controllers/CatalogController.cs-78-    [FromQuery] string? q,
+--
+UserApi/Controllers/CatalogController.cs-82-    [FromQuery] bool? isActive,
+UserApi/Controllers/CatalogController.cs-83-    [FromQuery] bool? isDefault,
+UserApi/Controllers/CatalogController.cs-84-    [FromQuery] bool? isQuickExpire,
+UserApi/Controllers/CatalogController.cs-85-    [FromQuery] int? persons,
+UserApi/Controllers/CatalogController.cs-86-    CancellationToken ct)
+UserApi/Controllers/CatalogController.cs-87-{
+UserApi/Controllers/CatalogController.cs:88:    var listVersion = await _invalidation.GetVersionAsync(CacheKeys.BasketsListVersion, ct);
+UserApi/Controllers/CatalogController.cs-89-    var filtersHash = CacheKeys.HashFilters(q, categoryId, isPublished, isActive, isDefault, persons);
+UserApi/Controllers/CatalogController.cs-90-    var listKey = CacheKeys.BasketsList(
+UserApi/Controllers/CatalogController.cs-91-        listVersion,
+UserApi/Controllers/CatalogController.cs-92-        tier?.ToString() ?? "all",
+UserApi/Controllers/CatalogController.cs-93-        isQuickExpire,
+UserApi/Controllers/CatalogController.cs-94-        1,
+UserApi/Controllers/CatalogController.cs-95-        int.MaxValue,
+UserApi/Controllers/CatalogController.cs-96-        filtersHash);
+UserApi/Controllers/CatalogController.cs:97:    var cached = await _cache.GetAsync<JsonElement?>(listKey, ct);
+UserApi/Controllers/CatalogController.cs-98-    if (cached.HasValue) return Ok(cached.Value);
+UserApi/Controllers/CatalogController.cs-99-
+UserApi/Controllers/CatalogController.cs-100-    var query = _db.ShoppingBaskets.AsNoTracking()
+UserApi/Controllers/CatalogController.cs-101-        .OrderByDescending(x => x.ShoppingBasketId)
+UserApi/Controllers/CatalogController.cs-102-        .AsQueryable();
+UserApi/Controllers/CatalogController.cs-103-
+--
+UserApi/Controllers/CatalogController.cs-163-                })
+UserApi/Controllers/CatalogController.cs-164-                .Distinct()
+UserApi/Controllers/CatalogController.cs-165-                .ToList()
+UserApi/Controllers/CatalogController.cs-166-        })
+UserApi/Controllers/CatalogController.cs-167-        .ToListAsync(ct);
+UserApi/Controllers/CatalogController.cs-168-
+UserApi/Controllers/CatalogController.cs:169:    await _cache.SetAsync(
+UserApi/Controllers/CatalogController.cs-170-        listKey,
+UserApi/Controllers/CatalogController.cs-171-        JsonSerializer.SerializeToElement(baskets, CacheJsonOptions),
+UserApi/Controllers/CatalogController.cs-172-        CacheTtls.Basket,
+UserApi/Controllers/CatalogController.cs-173-        ct);
+UserApi/Controllers/CatalogController.cs-174-    return Ok(baskets);
+UserApi/Controllers/CatalogController.cs-175-}
+UserApi/Controllers/CatalogController.cs-176-
+UserApi/Controllers/CatalogController.cs-177-
+UserApi/Controllers/CatalogController.cs-178-        [HttpGet("baskets/{id:int}")]  
+UserApi/Controllers/CatalogController.cs-179-            public async Task<IActionResult> Get(int id, CancellationToken ct)
+UserApi/Controllers/CatalogController.cs-180-        {
+UserApi/Controllers/CatalogController.cs:181:            var cached = await _cache.GetAsync<JsonElement?>(CacheKeys.Basket(id), ct);
+UserApi/Controllers/CatalogController.cs-182-            if (cached.HasValue) return Ok(cached.Value);
+UserApi/Controllers/CatalogController.cs-183-
+UserApi/Controllers/CatalogController.cs-184-            var basket = await _db.ShoppingBaskets.AsNoTracking()
+UserApi/Controllers/CatalogController.cs-185-                .Include(x => x.BasketCategory)
+UserApi/Controllers/CatalogController.cs-186-                .Include(x => x.Items)
+UserApi/Controllers/CatalogController.cs-187-                    .ThenInclude(i => i.Product)
+--
+UserApi/Controllers/CatalogController.cs-262-                basket.CreatedAt,
+UserApi/Controllers/CatalogController.cs-263-                basket.UpdatedAt,
+UserApi/Controllers/CatalogController.cs-264-                TotalPriceIRR = total,
+UserApi/Controllers/CatalogController.cs-265-                TotalPriceInRange = totalInRange,
+UserApi/Controllers/CatalogController.cs-266-                Items = items
+UserApi/Controllers/CatalogController.cs-267-            };
+UserApi/Controllers/CatalogController.cs:268:            await _cache.SetAsync(
+UserApi/Controllers/CatalogController.cs-269-                CacheKeys.Basket(id),
+UserApi/Controllers/CatalogController.cs-270-                JsonSerializer.SerializeToElement(response, CacheJsonOptions),
+UserApi/Controllers/CatalogController.cs-271-                CacheTtls.Basket,
+UserApi/Controllers/CatalogController.cs-272-                ct);
+UserApi/Controllers/CatalogController.cs-273-            return Ok(response);
+UserApi/Controllers/CatalogController.cs-274-        }
+--
+UserApi/Controllers/CatalogController.cs-287-            [FromQuery] int? categoryId,
+UserApi/Controllers/CatalogController.cs-288-            [FromQuery] int? brandId,
+UserApi/Controllers/CatalogController.cs-289-            [FromQuery] int? storeId,
+UserApi/Controllers/CatalogController.cs-290-            [FromQuery] int? priceListId,
+UserApi/Controllers/CatalogController.cs-291-            CancellationToken ct)
+UserApi/Controllers/CatalogController.cs-292-        {
+UserApi/Controllers/CatalogController.cs:293:            var listVersion = await _invalidation.GetVersionAsync(CacheKeys.ProductsListVersion, ct);
+UserApi/Controllers/CatalogController.cs-294-            var listKey = CacheKeys.ProductsList(
+UserApi/Controllers/CatalogController.cs-295-                listVersion, categoryId, 1, int.MaxValue,
+UserApi/Controllers/CatalogController.cs-296-                CacheKeys.HashFilters(q, brandId, storeId, priceListId));
+UserApi/Controllers/CatalogController.cs:297:            var cached = await _cache.GetAsync<JsonElement?>(listKey, ct);
+UserApi/Controllers/CatalogController.cs-298-            if (cached.HasValue)
+UserApi/Controllers/CatalogController.cs-299-                return Ok(await RefreshProductListInventoryAsync(cached.Value, storeId, ct));
+UserApi/Controllers/CatalogController.cs-300-
+UserApi/Controllers/CatalogController.cs-301-            // Choose a default pricelist
+UserApi/Controllers/CatalogController.cs-302-            int? plId = priceListId;
+UserApi/Controllers/CatalogController.cs-303-            if (plId is null)
+--
+UserApi/Controllers/CatalogController.cs-352-                        .Select(l => (decimal?)l.QtyOnHand)
+UserApi/Controllers/CatalogController.cs-353-                        .Sum() ?? 0m
+UserApi/Controllers/CatalogController.cs-354-                })
+UserApi/Controllers/CatalogController.cs-355-                .ToListAsync(ct);
+UserApi/Controllers/CatalogController.cs-356-
+UserApi/Controllers/CatalogController.cs-357-            var response = new { priceListId = plId, items };
+UserApi/Controllers/CatalogController.cs:358:            await _cache.SetAsync(
+UserApi/Controllers/CatalogController.cs-359-                listKey,
+UserApi/Controllers/CatalogController.cs-360-                JsonSerializer.SerializeToElement(response, CacheJsonOptions),
+UserApi/Controllers/CatalogController.cs-361-                CacheTtls.ProductList,
+UserApi/Controllers/CatalogController.cs-362-                ct);
+UserApi/Controllers/CatalogController.cs-363-            return Ok(response);
+UserApi/Controllers/CatalogController.cs-364-        }
+--
+UserApi/Controllers/CatalogController.cs-366-        [HttpGet("products/{id:int}")]
+UserApi/Controllers/CatalogController.cs-367-        public async Task<IActionResult> ProductDetails(int id, [FromQuery] int? priceListId, [FromQuery] int? storeId, CancellationToken ct)
+UserApi/Controllers/CatalogController.cs-368-        {
+UserApi/Controllers/CatalogController.cs-369-            var useCache = priceListId is null && storeId is null;
+UserApi/Controllers/CatalogController.cs-370-            if (useCache)
+UserApi/Controllers/CatalogController.cs-371-            {
+UserApi/Controllers/CatalogController.cs:372:                var cached = await _cache.GetAsync<JsonElement?>(CacheKeys.Product(id), ct);
+UserApi/Controllers/CatalogController.cs-373-                if (cached.HasValue)
+UserApi/Controllers/CatalogController.cs-374-                    return Ok(await RefreshProductInventoryAsync(cached.Value, id, null, ct));
+UserApi/Controllers/CatalogController.cs-375-            }
+UserApi/Controllers/CatalogController.cs-376-
+UserApi/Controllers/CatalogController.cs-377-            var p = await _db.Products.AsNoTracking()
+UserApi/Controllers/CatalogController.cs-378-                .Where(x => x.IsActive && x.ProductId == id)
+--
+UserApi/Controllers/CatalogController.cs-424-                QtyOnHand = qty,
+UserApi/Controllers/CatalogController.cs-425-                Barcodes = p.Barcodes.OrderByDescending(b => b.IsPrimary).Select(b => new { b.Barcode, b.IsPrimary })
+UserApi/Controllers/CatalogController.cs-426-            };
+UserApi/Controllers/CatalogController.cs-427-            if (useCache)
+UserApi/Controllers/CatalogController.cs-428-            {
+UserApi/Controllers/CatalogController.cs-429-                var cacheDto = JsonSerializer.SerializeToElement(response, CacheJsonOptions);
+UserApi/Controllers/CatalogController.cs:430:                await _cache.SetAsync(CacheKeys.Product(id), cacheDto, CacheTtls.ProductDetail, ct);
+UserApi/Controllers/CatalogController.cs-431-            }
+UserApi/Controllers/CatalogController.cs-432-            return Ok(response);
+UserApi/Controllers/CatalogController.cs-433-        }
+UserApi/Controllers/CatalogController.cs-434-
+UserApi/Controllers/CatalogController.cs-435-        private async Task<JsonNode> RefreshProductInventoryAsync(
+UserApi/Controllers/CatalogController.cs-436-            JsonElement cached,

@@ -1,0 +1,633 @@
+Using launch settings from UserApi/Properties/launchSettings.json...
+Fulfillment BaseUrl = 'http://localhost:5224'
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__normalizedName_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+      FROM "AspNetRoles" AS a
+      WHERE a."NormalizedName" = @__normalizedName_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__normalizedName_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+      FROM "AspNetRoles" AS a
+      WHERE a."NormalizedName" = @__normalizedName_0
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+      FROM "AspNetUsers" AS a
+      WHERE a."NormalizedEmail" = @__normalizedEmail_0
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__normalizedRoleName_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+      FROM "AspNetRoles" AS a
+      WHERE a."NormalizedName" = @__normalizedRoleName_0
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?', @__p_1='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."UserId", a."RoleId"
+      FROM "AspNetUserRoles" AS a
+      WHERE a."UserId" = @__p_0 AND a."RoleId" = @__p_1
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__normalizedEmail_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."AccessFailedCount", a."ConcurrencyStamp", a."Email", a."EmailConfirmed", a."LockoutEnabled", a."LockoutEnd", a."NormalizedEmail", a."NormalizedUserName", a."PasswordHash", a."PhoneNumber", a."PhoneNumberConfirmed", a."SecurityStamp", a."TwoFactorEnabled", a."UserName"
+      FROM "AspNetUsers" AS a
+      WHERE a."NormalizedEmail" = @__normalizedEmail_0
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__normalizedRoleName_0='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."Id", a."ConcurrencyStamp", a."Name", a."NormalizedName"
+      FROM "AspNetRoles" AS a
+      WHERE a."NormalizedName" = @__normalizedRoleName_0
+      LIMIT 2
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__p_0='?', @__p_1='?'], CommandType='Text', CommandTimeout='30']
+      SELECT a."UserId", a."RoleId"
+      FROM "AspNetUserRoles" AS a
+      WHERE a."UserId" = @__p_0 AND a."RoleId" = @__p_1
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceListId", p."Currency", p."IsActive", p."Name"
+      FROM "PriceLists" AS p
+      WHERE p."Name" = 'Regular' AND p."IsActive"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT p."PriceListId", p."Currency", p."IsActive", p."Name"
+      FROM "PriceLists" AS p
+      WHERE p."IsActive"
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__priceList_PriceListId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT DISTINCT p."ProductId"
+      FROM "ProductPrices" AS p
+      WHERE p."PriceListId" = @__priceList_PriceListId_0 AND p."ValidTo" IS NULL
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (18ms) [Parameters=[@__pricedProductIds_0='?' (DbType = Object)], CommandType='Text', CommandTimeout='30']
+      SELECT p."ProductId"
+      FROM "Products" AS p
+      WHERE p."IsActive" AND NOT (p."ProductId" = ANY (@__pricedProductIds_0) AND p."ProductId" = ANY (@__pricedProductIds_0) IS NOT NULL)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "DeliveryPlanningPolicies" AS d)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM "DeliveryTimeWindows" AS d)
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://0.0.0.0:5224
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /Users/parsa/Workspace/Rotinio/rotinio-webserver/UserApi
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache miss for category:tree:v98c357e9a79d401daf6624a1691c0a78
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT c."CategoryId", c."ParentCategoryId", c."Name", c."Name_fa", c."IconName", c."Description"
+      FROM "Categories" AS c
+      ORDER BY c."ParentCategoryId", c."Name"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:v98c357e9a79d401daf6624a1691c0a78
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache hit for category:tree:version
+warn: UserApi.Services.Cache.RedisCacheService[0]
+      Cache read failed for category:tree:v98c357e9a79d401daf6624a1691c0a78; using the database
+      System.Text.Json.JsonException: The JSON value could not be converted to System.Collections.Generic.List`1[UserApi.Core.Models.DTOs.CategoryTreeDto]. Path: $ | LineNumber: 0 | BytePositionInLine: 1.
+         at System.Text.Json.ThrowHelper.ThrowJsonException_DeserializeUnableToConvertValue(Type propertyType)
+         at System.Text.Json.Serialization.JsonCollectionConverter`2.OnTryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, TCollection& value)
+         at System.Text.Json.Serialization.JsonConverter`1.TryRead(Utf8JsonReader& reader, Type typeToConvert, JsonSerializerOptions options, ReadStack& state, T& value, Boolean& isPopulatedValue)
+         at System.Text.Json.Serialization.JsonConverter`1.ReadCore(Utf8JsonReader& reader, JsonSerializerOptions options, ReadStack& state)
+         at System.Text.Json.JsonSerializer.ReadFromSpan[TValue](ReadOnlySpan`1 utf8Json, JsonTypeInfo`1 jsonTypeInfo, Nullable`1 actualByteCount)
+         at System.Text.Json.JsonSerializer.ReadFromSpan[TValue](ReadOnlySpan`1 json, JsonTypeInfo`1 jsonTypeInfo)
+         at UserApi.Services.Cache.RedisCacheService.GetAsync[T](String key, CancellationToken ct) in /Users/parsa/Workspace/Rotinio/rotinio-webserver/UserApi/Services/Cache/RedisCacheService.cs:line 35
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT c."CategoryId", c."ParentCategoryId", c."Name", c."Name_fa", c."IconName", c."Description"
+      FROM "Categories" AS c
+      ORDER BY c."ParentCategoryId", c."Name"
+dbug: UserApi.Services.Cache.RedisCacheService[0]
+      Cache set for category:tree:v98c357e9a79d401daf6624a1691c0a78
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT c."CustomerOrderId"
+      FROM "CustomerOrders" AS c
+      WHERE c."FulfillmentTrackingCode" IS NOT NULL AND (c."FulfillmentState" <> 'DELIVERED' OR c."FulfillmentState" IS NULL) AND (c."FulfillmentState" <> 'CANCELED' OR c."FulfillmentState" IS NULL)
+      ORDER BY COALESCE(c."LastFulfillmentSyncAt", c."CreatedAt")
+      LIMIT @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[@__customerOrderId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."CustomerOrderId", t."Courier", t."CourierPersian", t."CourierTrackingCode", t."CreatedAt", t."FulfillmentLastMessage", t."FulfillmentState", t."FulfillmentStatePersian", t."FulfillmentTrackingCode", t."GeoNameId", t."HasPod", t."LastFulfillmentSyncAt", t."Latitude", t."Longitude", t."PaidAt", t."PaymentStatus", t."PaymentTransactionId", t."ReceiverAddress", t."ReceiverCellNumber", t."ReceiverFloor", t."ReceiverLastName", t."ReceiverName", t."ReceiverPlate", t."ReceiverUnit", t."ReceiverZipCode", t."SentToFulfillmentAt", t."ShoppingBasketId", t."ShoppingBasketTitle", t."Status", t."TotalAmount", t."TotalValue", t."UserId", t."WarehouseId", c0."CustomerOrderItemId", c0."CodValue", c0."Count", c0."CustomerOrderId", c0."OrderItemValue", c0."ProductCode", c0."ProductId", c0."ProductName", c0."ProductNameSnapshot", c0."ProductSkuSnapshot", c0."TotalPrice", c0."UnitPrice"
+      FROM (
+          SELECT c."CustomerOrderId", c."Courier", c."CourierPersian", c."CourierTrackingCode", c."CreatedAt", c."FulfillmentLastMessage", c."FulfillmentState", c."FulfillmentStatePersian", c."FulfillmentTrackingCode", c."GeoNameId", c."HasPod", c."LastFulfillmentSyncAt", c."Latitude", c."Longitude", c."PaidAt", c."PaymentStatus", c."PaymentTransactionId", c."ReceiverAddress", c."ReceiverCellNumber", c."ReceiverFloor", c."ReceiverLastName", c."ReceiverName", c."ReceiverPlate", c."ReceiverUnit", c."ReceiverZipCode", c."SentToFulfillmentAt", c."ShoppingBasketId", c."ShoppingBasketTitle", c."Status", c."TotalAmount", c."TotalValue", c."UserId", c."WarehouseId"
+          FROM "CustomerOrders" AS c
+          WHERE c."CustomerOrderId" = @__customerOrderId_0
+          LIMIT 1
+      ) AS t
+      LEFT JOIN "CustomerOrderItems" AS c0 ON t."CustomerOrderId" = c0."CustomerOrderId"
+      ORDER BY t."CustomerOrderId"
+info: System.Net.Http.HttpClient.IFulfillmentClient.LogicalHandler[100]
+      Start processing HTTP request POST http://localhost:5224/core/token
+info: System.Net.Http.HttpClient.IFulfillmentClient.ClientHandler[100]
+      Sending HTTP request POST http://localhost:5224/core/token
+info: System.Net.Http.HttpClient.IFulfillmentClient.ClientHandler[101]
+      Received HTTP response headers after 13.1927ms - 200
+info: System.Net.Http.HttpClient.IFulfillmentClient.LogicalHandler[101]
+      End processing HTTP request after 18.6752ms - 200
+info: System.Net.Http.HttpClient.IFulfillmentClient.LogicalHandler[100]
+      Start processing HTTP request POST http://localhost:5224/core/v1/orders/getOrderState
+info: System.Net.Http.HttpClient.IFulfillmentClient.ClientHandler[100]
+      Sending HTTP request POST http://localhost:5224/core/v1/orders/getOrderState
+info: System.Net.Http.HttpClient.IFulfillmentClient.ClientHandler[101]
+      Received HTTP response headers after 2.7119ms - 200
+info: System.Net.Http.HttpClient.IFulfillmentClient.LogicalHandler[101]
+      End processing HTTP request after 2.7682ms - 200
+Fulfillment sync failed for order 4: کد رهگیری نامعتبر
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__customerOrderId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."CustomerOrderId", t."Courier", t."CourierPersian", t."CourierTrackingCode", t."CreatedAt", t."FulfillmentLastMessage", t."FulfillmentState", t."FulfillmentStatePersian", t."FulfillmentTrackingCode", t."GeoNameId", t."HasPod", t."LastFulfillmentSyncAt", t."Latitude", t."Longitude", t."PaidAt", t."PaymentStatus", t."PaymentTransactionId", t."ReceiverAddress", t."ReceiverCellNumber", t."ReceiverFloor", t."ReceiverLastName", t."ReceiverName", t."ReceiverPlate", t."ReceiverUnit", t."ReceiverZipCode", t."SentToFulfillmentAt", t."ShoppingBasketId", t."ShoppingBasketTitle", t."Status", t."TotalAmount", t."TotalValue", t."UserId", t."WarehouseId", c0."CustomerOrderItemId", c0."CodValue", c0."Count", c0."CustomerOrderId", c0."OrderItemValue", c0."ProductCode", c0."ProductId", c0."ProductName", c0."ProductNameSnapshot", c0."ProductSkuSnapshot", c0."TotalPrice", c0."UnitPrice"
+      FROM (
+          SELECT c."CustomerOrderId", c."Courier", c."CourierPersian", c."CourierTrackingCode", c."CreatedAt", c."FulfillmentLastMessage", c."FulfillmentState", c."FulfillmentStatePersian", c."FulfillmentTrackingCode", c."GeoNameId", c."HasPod", c."LastFulfillmentSyncAt", c."Latitude", c."Longitude", c."PaidAt", c."PaymentStatus", c."PaymentTransactionId", c."ReceiverAddress", c."ReceiverCellNumber", c."ReceiverFloor", c."ReceiverLastName", c."ReceiverName", c."ReceiverPlate", c."ReceiverUnit", c."ReceiverZipCode", c."SentToFulfillmentAt", c."ShoppingBasketId", c."ShoppingBasketTitle", c."Status", c."TotalAmount", c."TotalValue", c."UserId", c."WarehouseId"
+          FROM "CustomerOrders" AS c
+          WHERE c."CustomerOrderId" = @__customerOrderId_0
+          LIMIT 1
+      ) AS t
+      LEFT JOIN "CustomerOrderItems" AS c0 ON t."CustomerOrderId" = c0."CustomerOrderId"
+      ORDER BY t."CustomerOrderId"
+info: System.Net.Http.HttpClient.IFulfillmentClient.LogicalHandler[100]
+      Start processing HTTP request POST http://localhost:5224/core/v1/orders/getOrderState
+info: System.Net.Http.HttpClient.IFulfillmentClient.ClientHandler[100]
+      Sending HTTP request POST http://localhost:5224/core/v1/orders/getOrderState
+info: System.Net.Http.HttpClient.IFulfillmentClient.ClientHandler[101]
+      Received HTTP response headers after 1.0052ms - 200
+info: System.Net.Http.HttpClient.IFulfillmentClient.LogicalHandler[101]
+      End processing HTTP request after 1.0425ms - 200
+Fulfillment sync failed for order 3: کد رهگیری نامعتبر
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__customerOrderId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."CustomerOrderId", t."Courier", t."CourierPersian", t."CourierTrackingCode", t."CreatedAt", t."FulfillmentLastMessage", t."FulfillmentState", t."FulfillmentStatePersian", t."FulfillmentTrackingCode", t."GeoNameId", t."HasPod", t."LastFulfillmentSyncAt", t."Latitude", t."Longitude", t."PaidAt", t."PaymentStatus", t."PaymentTransactionId", t."ReceiverAddress", t."ReceiverCellNumber", t."ReceiverFloor", t."ReceiverLastName", t."ReceiverName", t."ReceiverPlate", t."ReceiverUnit", t."ReceiverZipCode", t."SentToFulfillmentAt", t."ShoppingBasketId", t."ShoppingBasketTitle", t."Status", t."TotalAmount", t."TotalValue", t."UserId", t."WarehouseId", c0."CustomerOrderItemId", c0."CodValue", c0."Count", c0."CustomerOrderId", c0."OrderItemValue", c0."ProductCode", c0."ProductId", c0."ProductName", c0."ProductNameSnapshot", c0."ProductSkuSnapshot", c0."TotalPrice", c0."UnitPrice"
+      FROM (
+          SELECT c."CustomerOrderId", c."Courier", c."CourierPersian", c."CourierTrackingCode", c."CreatedAt", c."FulfillmentLastMessage", c."FulfillmentState", c."FulfillmentStatePersian", c."FulfillmentTrackingCode", c."GeoNameId", c."HasPod", c."LastFulfillmentSyncAt", c."Latitude", c."Longitude", c."PaidAt", c."PaymentStatus", c."PaymentTransactionId", c."ReceiverAddress", c."ReceiverCellNumber", c."ReceiverFloor", c."ReceiverLastName", c."ReceiverName", c."ReceiverPlate", c."ReceiverUnit", c."ReceiverZipCode", c."SentToFulfillmentAt", c."ShoppingBasketId", c."ShoppingBasketTitle", c."Status", c."TotalAmount", c."TotalValue", c."UserId", c."WarehouseId"
+          FROM "CustomerOrders" AS c
+          WHERE c."CustomerOrderId" = @__customerOrderId_0
+          LIMIT 1
+      ) AS t
+      LEFT JOIN "CustomerOrderItems" AS c0 ON t."CustomerOrderId" = c0."CustomerOrderId"
+      ORDER BY t."CustomerOrderId"
+info: System.Net.Http.HttpClient.IFulfillmentClient.LogicalHandler[100]
+      Start processing HTTP request POST http://localhost:5224/core/v1/orders/getOrderState
+info: System.Net.Http.HttpClient.IFulfillmentClient.ClientHandler[100]
+      Sending HTTP request POST http://localhost:5224/core/v1/orders/getOrderState
+info: System.Net.Http.HttpClient.IFulfillmentClient.ClientHandler[101]
+      Received HTTP response headers after 0.319ms - 200
+info: System.Net.Http.HttpClient.IFulfillmentClient.LogicalHandler[101]
+      End processing HTTP request after 0.3436ms - 200
+Fulfillment sync failed for order 6: کد رهگیری نامعتبر
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__customerOrderId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."CustomerOrderId", t."Courier", t."CourierPersian", t."CourierTrackingCode", t."CreatedAt", t."FulfillmentLastMessage", t."FulfillmentState", t."FulfillmentStatePersian", t."FulfillmentTrackingCode", t."GeoNameId", t."HasPod", t."LastFulfillmentSyncAt", t."Latitude", t."Longitude", t."PaidAt", t."PaymentStatus", t."PaymentTransactionId", t."ReceiverAddress", t."ReceiverCellNumber", t."ReceiverFloor", t."ReceiverLastName", t."ReceiverName", t."ReceiverPlate", t."ReceiverUnit", t."ReceiverZipCode", t."SentToFulfillmentAt", t."ShoppingBasketId", t."ShoppingBasketTitle", t."Status", t."TotalAmount", t."TotalValue", t."UserId", t."WarehouseId", c0."CustomerOrderItemId", c0."CodValue", c0."Count", c0."CustomerOrderId", c0."OrderItemValue", c0."ProductCode", c0."ProductId", c0."ProductName", c0."ProductNameSnapshot", c0."ProductSkuSnapshot", c0."TotalPrice", c0."UnitPrice"
+      FROM (
+          SELECT c."CustomerOrderId", c."Courier", c."CourierPersian", c."CourierTrackingCode", c."CreatedAt", c."FulfillmentLastMessage", c."FulfillmentState", c."FulfillmentStatePersian", c."FulfillmentTrackingCode", c."GeoNameId", c."HasPod", c."LastFulfillmentSyncAt", c."Latitude", c."Longitude", c."PaidAt", c."PaymentStatus", c."PaymentTransactionId", c."ReceiverAddress", c."ReceiverCellNumber", c."ReceiverFloor", c."ReceiverLastName", c."ReceiverName", c."ReceiverPlate", c."ReceiverUnit", c."ReceiverZipCode", c."SentToFulfillmentAt", c."ShoppingBasketId", c."ShoppingBasketTitle", c."Status", c."TotalAmount", c."TotalValue", c."UserId", c."WarehouseId"
+          FROM "CustomerOrders" AS c
+          WHERE c."CustomerOrderId" = @__customerOrderId_0
+          LIMIT 1
+      ) AS t
+      LEFT JOIN "CustomerOrderItems" AS c0 ON t."CustomerOrderId" = c0."CustomerOrderId"
+      ORDER BY t."CustomerOrderId"
+info: System.Net.Http.HttpClient.IFulfillmentClient.LogicalHandler[100]
+      Start processing HTTP request POST http://localhost:5224/core/v1/orders/getOrderState
+info: System.Net.Http.HttpClient.IFulfillmentClient.ClientHandler[100]
+      Sending HTTP request POST http://localhost:5224/core/v1/orders/getOrderState
+info: System.Net.Http.HttpClient.IFulfillmentClient.ClientHandler[101]
+      Received HTTP response headers after 0.2285ms - 200
+info: System.Net.Http.HttpClient.IFulfillmentClient.LogicalHandler[101]
+      End processing HTTP request after 0.2512ms - 200
+Fulfillment sync failed for order 7: کد رهگیری نامعتبر
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[@__customerOrderId_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT t."CustomerOrderId", t."Courier", t."CourierPersian", t."CourierTrackingCode", t."CreatedAt", t."FulfillmentLastMessage", t."FulfillmentState", t."FulfillmentStatePersian", t."FulfillmentTrackingCode", t."GeoNameId", t."HasPod", t."LastFulfillmentSyncAt", t."Latitude", t."Longitude", t."PaidAt", t."PaymentStatus", t."PaymentTransactionId", t."ReceiverAddress", t."ReceiverCellNumber", t."ReceiverFloor", t."ReceiverLastName", t."ReceiverName", t."ReceiverPlate", t."ReceiverUnit", t."ReceiverZipCode", t."SentToFulfillmentAt", t."ShoppingBasketId", t."ShoppingBasketTitle", t."Status", t."TotalAmount", t."TotalValue", t."UserId", t."WarehouseId", c0."CustomerOrderItemId", c0."CodValue", c0."Count", c0."CustomerOrderId", c0."OrderItemValue", c0."ProductCode", c0."ProductId", c0."ProductName", c0."ProductNameSnapshot", c0."ProductSkuSnapshot", c0."TotalPrice", c0."UnitPrice"
+      FROM (
+          SELECT c."CustomerOrderId", c."Courier", c."CourierPersian", c."CourierTrackingCode", c."CreatedAt", c."FulfillmentLastMessage", c."FulfillmentState", c."FulfillmentStatePersian", c."FulfillmentTrackingCode", c."GeoNameId", c."HasPod", c."LastFulfillmentSyncAt", c."Latitude", c."Longitude", c."PaidAt", c."PaymentStatus", c."PaymentTransactionId", c."ReceiverAddress", c."ReceiverCellNumber", c."ReceiverFloor", c."ReceiverLastName", c."ReceiverName", c."ReceiverPlate", c."ReceiverUnit", c."ReceiverZipCode", c."SentToFulfillmentAt", c."ShoppingBasketId", c."ShoppingBasketTitle", c."Status", c."TotalAmount", c."TotalValue", c."UserId", c."WarehouseId"
+          FROM "CustomerOrders" AS c
+          WHERE c."CustomerOrderId" = @__customerOrderId_0
+          LIMIT 1
+      ) AS t
+      LEFT JOIN "CustomerOrderItems" AS c0 ON t."CustomerOrderId" = c0."CustomerOrderId"
+      ORDER BY t."CustomerOrderId"
+info: System.Net.Http.HttpClient.IFulfillmentClient.LogicalHandler[100]
+      Start processing HTTP request POST http://localhost:5224/core/v1/orders/getOrderState
+info: System.Net.Http.HttpClient.IFulfillmentClient.ClientHandler[100]
+      Sending HTTP request POST http://localhost:5224/core/v1/orders/getOrderState
+info: System.Net.Http.HttpClient.IFulfillmentClient.ClientHandler[101]
+      Received HTTP response headers after 0.2399ms - 200
+info: System.Net.Http.HttpClient.IFulfillmentClient.LogicalHandler[101]
+      End processing HTTP request after 0.2632ms - 200
+Fulfillment sync failed for order 8: کد رهگیری نامعتبر

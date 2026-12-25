@@ -1,0 +1,11 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+COPY ICSCORE.ModuleRuntimeBroker/ICSCORE.ModuleRuntimeBroker.csproj ICSCORE.ModuleRuntimeBroker/
+RUN dotnet restore ICSCORE.ModuleRuntimeBroker/ICSCORE.ModuleRuntimeBroker.csproj
+COPY ICSCORE.ModuleRuntimeBroker/ ICSCORE.ModuleRuntimeBroker/
+RUN dotnet publish ICSCORE.ModuleRuntimeBroker/ICSCORE.ModuleRuntimeBroker.csproj -c Release -o /out
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+WORKDIR /app
+COPY --from=build /out/ ./
+ENTRYPOINT ["dotnet", "ICSCORE.ModuleRuntimeBroker.dll"]

@@ -1,0 +1,33 @@
+[Unit]
+Description=ICSCORE privileged module runtime broker
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=exec
+User=icscore-module-broker
+Group=icscore-module-broker
+SupplementaryGroups=docker
+WorkingDirectory=/opt/icscore/module-runtime-broker
+ExecStart=/usr/bin/dotnet /opt/icscore/module-runtime-broker/ICSCORE.ModuleRuntimeBroker.dll
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+RestrictRealtime=yes
+CapabilityBoundingSet=
+ReadWritePaths=/run/icscore-module-broker /var/lib/icscore-module-broker /var/run/docker.sock
+UMask=007
+
+[Install]
+WantedBy=multi-user.target

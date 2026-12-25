@@ -1,0 +1,7 @@
+ping=PONG
+keys_after_clean_restart=0
+unauthenticated=NOAUTH Authentication required.
+listeners:
+COMMAND     PID  USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+redis-ser 41974 parsa    6u  IPv4 0x901be35caea4039f      0t0  TCP 127.0.0.1:6379 (LISTEN)
+redis-ser 41974 parsa    7u  IPv6 0x84a878912f8c1a1a      0t0  TCP [::1]:6379 (LISTEN)

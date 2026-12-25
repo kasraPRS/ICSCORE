@@ -1,0 +1,10 @@
+Using launch settings from UserApi/Properties/launchSettings.json...
+Fulfillment BaseUrl = 'http://localhost:5224'
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://0.0.0.0:5224
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /Users/parsa/Workspace/Rotinio/rotinio-webserver/UserApi

@@ -1,0 +1,13 @@
+Stopping `redis`... (might take a while)
+==> Successfully stopped `redis` (label: homebrew.mxcl.redis)
+Could not connect to Redis at 127.0.0.1:6379: Connection refused
+categories HTTP=000 time=20.002187
+baskets HTTP=000 time=20.003486
+products HTTP=000 time=20.006331
+api_alive=true
+==> Successfully started `redis` (label: homebrew.mxcl.redis)
+PONG
+categories recovered HTTP=200 time=0.634219
+baskets recovered HTTP=200 time=0.005628
+products recovered HTTP=200 time=0.003510
+api_pid_after=27678

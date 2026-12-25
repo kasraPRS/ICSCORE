@@ -1,0 +1,147 @@
+[INFO MEMORY]
+# Memory
+used_memory:1289328
+used_memory_human:1.23M
+used_memory_rss:8372224
+used_memory_rss_human:7.98M
+used_memory_peak:1401760
+used_memory_peak_human:1.34M
+used_memory_peak_time:1783085116
+used_memory_peak_perc:91.98%
+used_memory_overhead:935368
+used_memory_startup:861456
+used_memory_dataset:353960
+used_memory_dataset_perc:82.73%
+allocator_allocated:1297232
+allocator_active:8372224
+allocator_resident:8372224
+allocator_muzzy:0
+total_system_memory:17179869184
+total_system_memory_human:16.00G
+used_memory_lua:32768
+used_memory_vm_eval:32768
+used_memory_lua_human:32.00K
+used_memory_scripts_eval:0
+number_of_cached_scripts:0
+number_of_functions:0
+number_of_libraries:0
+used_memory_vm_functions:34816
+used_memory_vm_total:67584
+used_memory_vm_total_human:66.00K
+used_memory_functions:216
+used_memory_scripts:216
+used_memory_scripts_human:216B
+maxmemory:0
+maxmemory_human:0B
+maxmemory_policy:noeviction
+allocator_frag_ratio:1.00
+allocator_frag_bytes:0
+allocator_rss_ratio:1.00
+allocator_rss_bytes:0
+rss_overhead_ratio:1.00
+rss_overhead_bytes:0
+mem_fragmentation_ratio:6.45
+mem_fragmentation_bytes:7074992
+mem_not_counted_for_evict:0
+mem_replication_backlog:0
+mem_total_replication_buffers:0
+mem_replica_full_sync_buffer:0
+mem_clients_slaves:0
+mem_clients_normal:4664
+mem_clients_normal_shared:0
+mem_clients_normal_unshared:0
+mem_cluster_slot_migration_output_buffer:0
+mem_cluster_slot_migration_input_buffer:0
+mem_cluster_slot_migration_input_buffer_peak:0
+mem_cluster_links:0
+mem_aof_buffer:0
+mem_allocator:libc
+mem_overhead_db_hashtable_rehashing:64
+active_defrag_running:0
+lazyfree_pending_objects:0
+lazyfreed_objects:24
+[INFO KEYSPACE]
+# Keyspace
+db0:keys=10,expires=10,avg_ttl=15705821972,subexpiry=0
+[KEY DETAILS]
+KEY=rotinio:admin:catalog:lookups:v5642d4d5930a4be3aa0cd68b3d746bcf TYPE=hash TTL=1800 MEMORY=2108
+data
+{"categories":[{"categoryId":2,"parentCategoryId":1,"name":"Low Fat","name_fa":"\u06A9\u0645 \u0686\u0631\u0628","iconName":null,"description":null},{"categoryId":3,"parentCategoryId":2,"name":"Mayonnaise sauce","name_fa":"\u0633\u0633 \u0645\u0627\u06CC\u0648\u0646\u0632","iconName":null,"description":null},{"categoryId":1,"parentCategoryId":null,"name":"Dairy","name_fa":"\u0644\u0628\u0646\u06CC\u0627\u062A","iconName":null,"description":null},{"categoryId":4,"parentCategoryId":null,"name":"sauce","name_fa":"\u0633\u0648\u0633","iconName":null,"description":null}],"brands":[{"brandId":1,"name_fa":"\u0645\u06CC\u0647\u0646","name":"mihan","country":"\u0627\u06CC\u0631\u0627\u0646","isPremium":true}],"units":[{"unitId":2,"name_fa":"\u06AF\u0631\u0645","name":"Gram","symbol":"G"},{"unitId":1,"name_fa":"\u0644\u06CC\u062A\u0631","name":"litter","symbol":"Lt"}],"suppliers":[{"supplierId":1,"name":"Seven Market","phone":"\u06F0\u06F9\u06F1\u06F2\u06F1\u06F1\u06F1\u06F4\u06F4\u06F2\u06F2","city":"\u062A\u0647\u0631\u0627\u0646","address":null,"isImporter":true},{"supplierId":2,"name":"Seven Market","phone":"\u06F0\u06F9\u06F1\u06F2\u06F1\u06F1\u06F1\u06F4\u06F4\u06F2\u06F2","city":"\u062A\u0647\u0631\u0627\u0646","address":null,"isImporter":true}],"stores":[{"storeId":1,"name":"Tehran-DownTown","area":"\u0634\u0645\u0631\u0648\u0646","address":"\u0647\u0645\u06CC\u0646\u062C\u0627\u0633\u062A"},{"storeId":2,"name":"Tehran-DownTown","area":"\u0634\u0645\u0631\u0648\u0646","address":"\u0647\u0645\u06CC\u0646\u062C\u0627\u0633\u062A"}],"priceLists":[{"priceListId":1,"name":"Retail","currency":"IRR","isActive":true}]}
+absexp
+639186838162213470
+sldexp
+-1
+KEY=rotinio:admin:catalog:lookups:version TYPE=hash TTL=31536000 MEMORY=158
+absexp
+639502180162100210
+sldexp
+-1
+data
+"5642d4d5930a4be3aa0cd68b3d746bcf"
+KEY=rotinio:basket:1 TYPE=hash TTL=600 MEMORY=1292
+data
+{"shoppingBasketId":1,"title":"\u0633\u0628\u062F \u0631\u0648\u0632\u0627\u0646\u0647","description":"\u0644\u0628\u0646\u06CC\u0627\u062A \u062A\u0627\u0632\u0647 \u062A\u0631","basketCategoryId":1,"category":"\u0633\u0628\u062F \u0631\u0648\u0632\u0627\u0646\u0647","tier":3,"minPersons":1,"maxPersons":5,"suggestedPersons":2,"isDefault":false,"isQuickExpire":true,"isPublished":true,"isActive":true,"minTotalPriceIRR":71,"maxTotalPriceIRR":124,"publishFrom":null,"publishTo":null,"createdAt":"2026-06-04T10:07:31.897088Z","updatedAt":"2026-07-03T13:22:51.588052Z","totalPriceIRR":500000,"totalPriceInRange":false,"items":[{"shoppingBasketItemId":1,"productId":1,"productName":"\u0634\u06CC\u0631","sku":"45","brandId":1,"brandName":"mihan","brandNameFa":"\u0645\u06CC\u0647\u0646","quantity":5.000,"sortOrder":4,"isRequired":true,"autoInclude":true,"minAllowedUnitPriceIRR":null,"maxAllowedUnitPriceIRR":null,"note":"\u0633\u0644\u0627\u0645","unitPriceIRR":100000,"lineTotalIRR":500000,"priceOutOfRange":false}]}
+absexp
+639186826161335010
+sldexp
+-1
+KEY=rotinio:baskets:list:v0fc75622bdf142958abb822ee6082091:all:all:1:2147483647:1867f76f89b18a0f TYPE=hash TTL=600 MEMORY=1628
+data
+[{"shoppingBasketId":2,"title":"\u0633\u0628\u062F \u0634\u062E\u0635\u06CC","description":"\u0633\u0628\u062F \u0634\u062E\u0635\u06CC \u06CC\u0647","basketCategoryId":2,"category":"\u0633\u0628\u062F \u0634\u062E\u0635\u06CC","tier":3,"minPersons":1,"maxPersons":2,"suggestedPersons":1,"isDefault":true,"isQuickExpire":false,"isPublished":false,"isActive":true,"minTotalPriceIRR":4,"maxTotalPriceIRR":9,"publishFrom":null,"publishTo":null,"createdAt":"2026-06-04T11:42:40.331963Z","itemCount":1,"brands":[{"brandId":1,"brandName":"mihan","brandNameFa":"\u0645\u06CC\u0647\u0646"}]},{"shoppingBasketId":1,"title":"\u0633\u0628\u062F \u0631\u0648\u0632\u0627\u0646\u0647","description":"\u0644\u0628\u0646\u06CC\u0627\u062A \u062A\u0627\u0632\u0647 \u062A\u0631","basketCategoryId":1,"category":"\u0633\u0628\u062F \u0631\u0648\u0632\u0627\u0646\u0647","tier":3,"minPersons":1,"maxPersons":5,"suggestedPersons":2,"isDefault":false,"isQuickExpire":true,"isPublished":true,"isActive":true,"minTotalPriceIRR":71,"maxTotalPriceIRR":124,"publishFrom":null,"publishTo":null,"createdAt":"2026-06-04T10:07:31.897088Z","itemCount":1,"brands":[{"brandId":1,"brandName":"mihan","brandNameFa":"\u0645\u06CC\u0647\u0646"}]}]
+absexp
+639186826160873790
+sldexp
+-1
+KEY=rotinio:baskets:list:version TYPE=hash TTL=31536000 MEMORY=142
+absexp
+639502180160452810
+sldexp
+-1
+data
+"0fc75622bdf142958abb822ee6082091"
+KEY=rotinio:category:tree:v0c9acd36764549b283cbadd20d88ad7e TYPE=hash TTL=1800 MEMORY=956
+data
+[{"categoryId":1,"parentCategoryId":null,"name":"Dairy","name_fa":"\u0644\u0628\u0646\u06CC\u0627\u062A","iconName":null,"description":null,"children":[{"categoryId":2,"parentCategoryId":1,"name":"Low Fat","name_fa":"\u06A9\u0645 \u0686\u0631\u0628","iconName":null,"description":null,"children":[{"categoryId":3,"parentCategoryId":2,"name":"Mayonnaise sauce","name_fa":"\u0633\u0633 \u0645\u0627\u06CC\u0648\u0646\u0632","iconName":null,"description":null,"children":[]}]}]},{"categoryId":4,"parentCategoryId":null,"name":"sauce","name_fa":"\u0633\u0648\u0633","iconName":null,"description":null,"children":[]}]
+absexp
+639186838160258550
+sldexp
+-1
+KEY=rotinio:category:tree:version TYPE=hash TTL=31536000 MEMORY=142
+absexp
+639502180160121470
+sldexp
+-1
+data
+"0c9acd36764549b283cbadd20d88ad7e"
+KEY=rotinio:product:1 TYPE=hash TTL=600 MEMORY=908
+data
+{"productId":1,"sku":"45","nameFa":"\u0634\u06CC\u0631","nameEn":"Milk","category":{"categoryId":1,"name":"Dairy"},"brand":{"brandId":1,"name":"mihan"},"unit":{"unitId":1,"name":"litter","symbol":"Lt"},"netWeightValue":1.000,"netWeightUnit":"\u0644\u06CC\u062A\u0631","isPerishable":true,"minStockAlert":3,"priceListId":1,"priceIRR":100000,"qtyOnHand":0.0,"barcodes":[{"barcode":"\u06F1\u06F1\u06F1ff","isPrimary":true},{"barcode":"555","isPrimary":false},{"barcode":"234","isPrimary":false},{"barcode":"asd","isPrimary":false}]}
+absexp
+639186826161864710
+sldexp
+-1
+KEY=rotinio:products:list:v542ba560da2d4774a0eb8782a60dfcad:all:1:2147483647:be5be69f55e91af2 TYPE=hash TTL=300 MEMORY=1116
+data
+{"priceListId":1,"items":[{"productId":1,"sku":"45","nameFa":"\u0634\u06CC\u0631","nameEn":"Milk","category":{"categoryId":1,"name":"Dairy"},"brand":{"brandId":1,"name":"mihan"},"unit":{"unitId":1,"name":"litter","symbol":"Lt"},"netWeightValue":1.000,"netWeightUnit":"\u0644\u06CC\u062A\u0631","isPerishable":true,"minStockAlert":3,"price":100000,"qtyOnHand":0.0},{"productId":2,"sku":"50","nameFa":"\u067E\u0646\u06CC\u0631","nameEn":"cheese","category":{"categoryId":1,"name":"Dairy"},"brand":{"brandId":1,"name":"mihan"},"unit":{"unitId":2,"name":"Gram","symbol":"G"},"netWeightValue":13.000,"netWeightUnit":"\u06AF\u0631\u0645","isPerishable":true,"minStockAlert":2,"price":2000000,"qtyOnHand":0.0}]}
+absexp
+639186823161580400
+sldexp
+-1
+KEY=rotinio:products:list:version TYPE=hash TTL=31536000 MEMORY=142
+absexp
+639502180161453080
+sldexp
+-1
+data
+"542ba560da2d4774a0eb8782a60dfcad"
+[SUMMARY]
+2108 1800 rotinio:admin:catalog:lookups:v5642d4d5930a4be3aa0cd68b3d746bcf
+1628 600 rotinio:baskets:list:v0fc75622bdf142958abb822ee6082091:all:all:1:2147483647:1867f76f89b18a0f
+1292 600 rotinio:basket:1
+1116 300 rotinio:products:list:v542ba560da2d4774a0eb8782a60dfcad:all:1:2147483647:be5be69f55e91af2
+956 1800 rotinio:category:tree:v0c9acd36764549b283cbadd20d88ad7e
+908 600 rotinio:product:1
+158 31536000 rotinio:admin:catalog:lookups:version
+142 31536000 rotinio:products:list:version
+142 31536000 rotinio:category:tree:version
+142 31536000 rotinio:baskets:list:version

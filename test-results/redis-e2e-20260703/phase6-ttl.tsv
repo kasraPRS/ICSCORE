@@ -1,0 +1,7 @@
+endpoint	key	configured_ttl	forced_ttl	exists_after_wait	recreated_ttl	http
+categories	rotinio:category:tree:version	31536000	2	0	31536000	200
+basket_list	rotinio:baskets:list:v4b6a405e09174ce5b9b288e77ddb1b43:all:all:1:2147483647:1867f76f89b18a0f	600	2	0	600	200
+basket_detail	rotinio:basket:1	600	2	0	600	200
+product_list	rotinio:products:list:vd87b78a85d4b4c5c891c6e60582f7324:all:1:2147483647:be5be69f55e91af2	300	2	0	300	200
+product_detail	rotinio:product:1	600	2	0	600	200
+admin_lookups	rotinio:admin:catalog:lookups:v11cf0060771f4e8a88fe84297da1c199	1800	2	0	1800	200

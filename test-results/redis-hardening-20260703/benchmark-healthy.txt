@@ -1,0 +1,7 @@
+cache	categories	53.592		1.976	11.930	11798.44	0
+cache	basket_list	39.548		2.404	2.794	12883.61	0
+cache	basket_detail	36.043		1.721	1.939	15293.09	0
+cache	product_list	19.364		4.361	19.548	5756.79	0
+cache	product_detail	23.388		3.652	7.088	7151.80	0
+cache	admin_categories	16.636		2.179	6.135	12137.54	0
+cache	admin_lookups	20.548		1.695	2.064	14996.33	0

@@ -1,0 +1,181 @@
+name: icscore-local
+
+# ==========================================
+# Shared UserApi Configuration
+# ==========================================
+
+x-userapi: &userapi
+  image: ${COMPOSE_PROJECT_NAME:-icscore-local}-userapi:local
+
+  build:
+    context: .
+
+  environment: &userapi-environment
+    ASPNETCORE_ENVIRONMENT: Development
+
+    ConnectionStrings__DevConnection: &postgres-connection "Host=postgres;Port=5432;Database=icscore;Username=postgres;Password=${ICSCORE_DB_PASSWORD:?Set ICSCORE_DB_PASSWORD in .env}"
+
+    ConnectionStrings__HangfireConnection: *postgres-connection
+
+    JwtConfig__Secret: "${ICSCORE_JWT_SECRET:?Set ICSCORE_JWT_SECRET in .env}"
+
+    CardSecurity__FingerprintKey: "${ICSCORE_CARD_FINGERPRINT_KEY:?Set ICSCORE_CARD_FINGERPRINT_KEY in .env}"
+
+    Redis__Enabled: "false"
+
+# ==========================================
+# Services
+# ==========================================
+
+services:
+
+  # ========================================
+  # PostgreSQL / PostGIS
+  # ========================================
+
+  postgres:
+    image: ${COMPOSE_PROJECT_NAME:-icscore-local}-postgis:local
+
+    build:
+      context: ./deploy/docker
+      dockerfile: postgres.Dockerfile
+
+    environment:
+      POSTGRES_DB: icscore
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "${ICSCORE_DB_PASSWORD:?Set ICSCORE_DB_PASSWORD in .env}"
+
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+    networks:
+      - default
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "pg_isready",
+          "-h",
+          "127.0.0.1",
+          "-U",
+          "postgres",
+          "-d",
+          "icscore",
+        ]
+
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+    restart: unless-stopped
+
+  # ========================================
+  # Database Migration & Seed
+  # ========================================
+
+  migrate:
+    <<: *userapi
+
+    command: ["--migrate-and-seed"]
+
+    environment:
+      <<: *userapi-environment
+
+      AdminSeed__AdminEmail: "${ICSCORE_ADMIN_EMAIL:-}"
+
+      AdminSeed__AdminPassword: "${ICSCORE_ADMIN_PASSWORD:-}"
+
+      AdminSeed__ResetAdminPassword: "${ICSCORE_RESET_ADMIN_PASSWORD:-false}"
+
+      AdminSeed__OperatorEmail: "${ICSCORE_OPERATOR_EMAIL:-}"
+
+      AdminSeed__OperatorPassword: "${ICSCORE_OPERATOR_PASSWORD:-}"
+
+      AdminSeed__ResetOperatorPassword: "${ICSCORE_RESET_OPERATOR_PASSWORD:-false}"
+
+      AdminSeed__RequireUppercase: "false"
+
+    networks:
+      - default
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    restart: "no"
+
+  # ========================================
+  # ICSCORE UserApi
+  # ========================================
+
+  userapi:
+    <<: *userapi
+
+    environment:
+      <<: *userapi-environment
+
+      # RabbitMQ Configuration
+
+      RabbitMQ__HostName: "${RABBITMQ_HOST:-kivo-rabbitmq}"
+
+      RabbitMQ__Port: "${RABBITMQ_PORT:-5672}"
+
+      RabbitMQ__UserName: "${RABBITMQ_USERNAME:-icscore}"
+
+      RabbitMQ__Password: "${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}"
+
+      RabbitMQ__VirtualHost: "${RABBITMQ_VHOST:-/}"
+
+    networks:
+      - default
+      - kivo-integration
+
+    ports:
+      - "127.0.0.1:${ICSCORE_API_PORT:-5224}:5224"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+      migrate:
+        condition: service_completed_successfully
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "curl",
+          "--fail",
+          "--silent",
+          "--max-time",
+          "3",
+          "http://127.0.0.1:5224/health/ready",
+        ]
+
+      interval: 5s
+      timeout: 4s
+      retries: 18
+      start_period: 10s
+
+    restart: unless-stopped
+
+# ==========================================
+# Persistent Storage
+# ==========================================
+
+volumes:
+  postgres-data:
+
+# ==========================================
+# Docker Networks
+# ==========================================
+
+networks:
+  default:
+    driver: bridge
+
+  kivo-integration:
+    external: true
+    name: "${RABBITMQ_NETWORK:-kivo-integration}"

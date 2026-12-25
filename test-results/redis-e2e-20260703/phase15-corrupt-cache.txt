@@ -1,0 +1,6 @@
+HTTP=200 time=0.011918
+      Cache read failed for category:tree:v98c357e9a79d401daf6624a1691c0a78; using the database
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      Cache set for category:tree:v98c357e9a79d401daf6624a1691c0a78
+response_valid_json=true
+cache_repaired=true

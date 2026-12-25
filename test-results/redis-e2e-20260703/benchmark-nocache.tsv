@@ -1,0 +1,8 @@
+mode	endpoint	cold_ms	avg_ms	p95_ms	p99_ms	rps	failed
+nocache	categories	59.279		4.055	22.399	6525.63	0
+nocache	basket_list	49.657		6.241	21.139	4707.92	0
+nocache	basket_detail	36.089		7.548	10.559	3678.46	0
+nocache	product_list	16.764		5.401	9.754	4924.46	0
+nocache	product_detail	21.632		7.574	13.702	3807.68	0
+nocache	admin_categories	18.439		2.939	5.876	9943.62	0
+nocache	admin_lookups	14.489		5.730	7.478	4452.38	0

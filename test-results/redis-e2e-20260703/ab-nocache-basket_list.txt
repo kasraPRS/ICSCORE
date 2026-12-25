@@ -1,0 +1,54 @@
+This is ApacheBench, Version 2.3 <$Revision: 1923142 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking 127.0.0.1 (be patient)
+Completed 100 requests
+Completed 200 requests
+Completed 300 requests
+Completed 400 requests
+Completed 500 requests
+Completed 600 requests
+Completed 700 requests
+Completed 800 requests
+Completed 900 requests
+Completed 1000 requests
+Finished 1000 requests
+
+
+Server Software:        Kestrel
+Server Hostname:        127.0.0.1
+Server Port:            5224
+
+Document Path:          /api/catalog/baskets
+Document Length:        Variable
+
+Concurrency Level:      20
+Time taken for tests:   0.212 seconds
+Complete requests:      1000
+Failed requests:        0
+Keep-Alive requests:    0
+Total transferred:      1106000 bytes
+HTML transferred:       967000 bytes
+Requests per second:    4707.92 [#/sec] (mean)
+Time per request:       4.248 [ms] (mean)
+Time per request:       0.212 [ms] (mean, across all concurrent requests)
+Transfer rate:          5084.92 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.1      0       1
+Processing:     1    4   2.7      3      25
+Waiting:        1    4   2.7      3      25
+Total:          1    4   2.7      4      26
+
+Percentage of the requests served within a certain time (ms)
+  50%      4
+  66%      4
+  75%      4
+  80%      4
+  90%      5
+  95%      6
+  98%     16
+  99%     21
+ 100%     26 (longest request)

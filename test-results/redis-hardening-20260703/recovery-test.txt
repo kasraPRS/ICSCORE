@@ -1,0 +1,21 @@
+categories cold HTTP=200 time=0.014763
+baskets cold HTTP=200 time=0.006341
+products cold HTTP=200 time=0.007690
+baskets/1 cold HTTP=200 time=0.005844
+products/1 cold HTTP=200 time=0.007070
+categories warm HTTP=200 time=0.003812
+baskets warm HTTP=200 time=0.003724
+products warm HTTP=200 time=0.008947
+baskets/1 warm HTTP=200 time=0.001187
+products/1 warm HTTP=200 time=0.009694
+health HTTP=200 time=0.015745
+{"healthy":true,"redisReachable":true,"enabled":true,"cacheProvider":"Redis","environment":"Development","configuredTtlMinutes":10,"responseTimeMs":10.8533,"redisPingMs":0.6668,"lastError":null}key_count=9
+rotinio:admin:catalog:lookups:version
+rotinio:basket:1
+rotinio:baskets:list:v0fc75622bdf142958abb822ee6082091:all:all:1:2147483647:1867f76f89b18a0f
+rotinio:baskets:list:version
+rotinio:category:tree:v0c9acd36764549b283cbadd20d88ad7e
+rotinio:category:tree:version
+rotinio:product:1
+rotinio:products:list:v542ba560da2d4774a0eb8782a60dfcad:all:1:2147483647:be5be69f55e91af2
+rotinio:products:list:version

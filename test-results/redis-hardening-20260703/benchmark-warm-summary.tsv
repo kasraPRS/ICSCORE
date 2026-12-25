@@ -1,0 +1,8 @@
+endpoint	mean_ms	p95	p99	rps	failed
+admin_categories	1.648	2	6	12137.54	0
+admin_lookups	1.334	2	2	14996.33	0
+basket_detail	1.308	2	2	15293.09	0
+basket_list	1.552	2	3	12883.61	0
+categories	1.695	2	12	11798.44	0
+product_detail	2.796	4	7	7151.80	0
+product_list	3.474	4	20	5756.79	0

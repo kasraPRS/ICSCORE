@@ -1,0 +1,14 @@
+api_pid_before=27678
+warm_before_stop HTTP=200 time=0.001075
+PONG
+during_outage HTTP=200 time=0.003948
+api_alive_during_outage=true
+Stopping `redis`... (might take a while)
+==> Successfully stopped `redis` (label: homebrew.mxcl.redis)
+==> Successfully started `redis` (label: homebrew.mxcl.redis)
+PONG
+after_recovery_cold HTTP=200 time=0.659455
+after_recovery_warm HTTP=200 time=0.001986
+api_pid_after=27678
+keys_after_recovery=3
+outage_vs_recovery_identical=true

@@ -1,0 +1,34 @@
+[unauthenticated]
+NOAUTH Authentication required.
+
+[authenticated]
+PONG
+[config]
+tcp-keepalive
+60
+port
+6379
+maxmemory-policy
+allkeys-lru
+save
+
+appendfsync
+everysec
+timeout
+0
+maxmemory
+134217728
+requirepass
+[REDACTED]
+bind
+127.0.0.1 ::1
+protected-mode
+yes
+appendonly
+no
+[network]
+COMMAND     PID  USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+redis-ser 38220 parsa    6u  IPv4 0xe30dbf66bced2ac5      0t0  TCP 127.0.0.1:6379 (LISTEN)
+redis-ser 38220 parsa    7u  IPv6 0x25c3ab80384bc413      0t0  TCP [::1]:6379 (LISTEN)
+[service]
+redis         started         parsa ~/Library/LaunchAgents/homebrew.mxcl.redis.plist
